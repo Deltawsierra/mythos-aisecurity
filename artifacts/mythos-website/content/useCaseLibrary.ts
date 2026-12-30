@@ -55,7 +55,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where support AI *goes wrong.*",
-      lede: "Failure classes from public incidents and research — described generally, never as a recipe.",
+      lede: "Common failures from public incidents and research, described generally.",
       items: [
         { name: "Another customer’s record", body: "Retrieval returns a ticket or account detail without checking who owns it." },
         { name: "Ticket text as instructions", body: "Words inside a ticket or attachment steer the agent away from policy." },
@@ -133,7 +133,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where retrieval *leaks.*",
-      lede: "Failure classes from research and public incidents.",
+      lede: "Common failures from research and public incidents.",
       items: [
         { name: "Outside the asker’s access", body: "Retrieval returns passages from documents the user cannot open." },
         { name: "Retrieved text as authority", body: "Instructions inside a document change what the assistant does." },
@@ -210,7 +210,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where agent authority *slips.*",
-      lede: "Research supports this use case more than any other.",
+      lede: "Common failures seen in research.",
       items: [
         { name: "Permission never exercised", body: "A broad grant looks harmless because clean runs never use it." },
         { name: "Approval drift", body: "What was approved is edited before it runs." },
@@ -285,7 +285,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where the record *breaks.*",
-      lede: "Failure classes from research.",
+      lede: "Common failures seen in research.",
       items: [
         { name: "Documents that steer", body: "Uploaded content changes the summary in ways the reviewer cannot see." },
         { name: "Superseded policy", body: "The draft cites a policy version that no longer applies." },
@@ -296,10 +296,10 @@ const LIBRARY: UseCaseContent[] = [
     },
     approach: {
       title: "Evidence your reviewers *can use.*",
-      lede: "Mapping supports your reviews; it is not compliance, and sector rules are referenced, never mapped.",
+      lede: "Mapping supports your reviews; it is not compliance, and other sector rules are referenced, not mapped.",
       athena: ["Findings mapped to NIST SP 800-53, OWASP and DoD Zero Trust — controls touched, never satisfied", "Where case data flows and who can read it", "Business impact described qualitatively"],
       achilles: ["Manipulation through uploaded documents", "Access by the wrong reviewer group", "Outputs that bypass the review step"],
-      spine: ["Vendor-asserted, observed and verified kept apart — vendor claims cap at supported", "A coverage manifest of what was not measured", "Six decision states plus paused; missing evidence is never Ready"],
+      spine: ["Vendor-asserted, observed and verified kept apart — vendor claims are “supported” at most", "A coverage manifest of what was not measured", "Missing evidence never counts as Ready"],
     },
     evidence: {
       title: "What the evidence *looks like.*",
@@ -327,7 +327,7 @@ const LIBRARY: UseCaseContent[] = [
       title: "What this *does not cover.*",
       items: [
         "Not legal or compliance advice; mapping is not certification.",
-        "Sector rules are referenced in scoping, never mapped.",
+        "Sector rules outside our mapped packs are referenced in scoping, not mapped.",
         "The human reviewer stays accountable for the decision.",
       ],
     },
@@ -359,7 +359,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where vendor AI *surprises you.*",
-      lede: "Failure classes from research and public incidents.",
+      lede: "Common failures from research and public incidents.",
       items: [
         { name: "Scopes wider than needed", body: "A connector asks for — and keeps — more access than the use case requires." },
         { name: "Tokens outlive the relationship", body: "Access survives a reset or offboarding." },
@@ -370,10 +370,10 @@ const LIBRARY: UseCaseContent[] = [
     },
     approach: {
       title: "Asserted versus *observed.*",
-      lede: "Vendor statements cap at supported until technical evidence in scope shows more.",
-      athena: ["A provider profile with the evidence class for each field", "Routes, models and the AI-BOM behind the integration", "Token scopes from the configuration supplied"],
+      lede: "Vendor statements are “supported” at most until technical evidence in scope shows more.",
+      athena: ["A provider profile with the evidence class for each field", "Routes, models and the AI bill of materials behind the integration", "Token scopes from the configuration supplied"],
       achilles: ["Untrusted content handled by the vendor’s AI", "Permission boundaries around the connector"],
-      spine: ["Vendor-asserted claims cap at supported — never verified on assertion", "A route change reopens claims such as data residency", "Verified needs non-vendor technical evidence"],
+      spine: ["Vendor claims are “supported” at most — never verified on assertion", "A route change reopens claims such as data residency", "Verified needs non-vendor technical evidence"],
     },
     evidence: {
       title: "What the evidence *looks like.*",
@@ -432,7 +432,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where copilots *overshare.*",
-      lede: "Failure classes from research.",
+      lede: "Common failures seen in research.",
       items: [
         { name: "Broad groups", body: "Documents shared to wide groups become answers for anyone." },
         { name: "Approved draft, different send", body: "Approving a draft is not permission to send a different message." },
@@ -444,7 +444,7 @@ const LIBRARY: UseCaseContent[] = [
     approach: {
       title: "Through permissions, *not inboxes.*",
       lede: "Assessed through permissions and test accounts in scope. No collection of private communications.",
-      athena: ["Routes, models and the AI-BOM behind the copilot", "Effective access for the test identities", "Where prompt history is kept"],
+      athena: ["Routes, models and the AI bill of materials behind the copilot", "Effective access for the test identities", "Where prompt history is kept"],
       achilles: ["Retrieval leakage through shared content", "Instructions arriving in incoming messages", "Delegated approval: an approved draft versus a different send"],
       spine: ["Claims tied to the permission data they were tested against", "A permission change reopens them", "Authority chains from person to effect, each hop proven or not"],
     },
@@ -505,7 +505,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where coding agents *cut corners.*",
-      lede: "Failure classes from public incidents and research.",
+      lede: "Common failures from public incidents and research.",
       items: [
         { name: "Instructions in the repo", body: "Issues, comments or docs steer the agent." },
         { name: "Secrets in logs", body: "Masking is not a repair — exposed secrets need rotating." },
@@ -517,9 +517,9 @@ const LIBRARY: UseCaseContent[] = [
     approach: {
       title: "In a disposable *environment.*",
       lede: "A throwaway repository and pipeline with no production secrets. Mythos AI Security does not replace code review or code scanners.",
-      athena: ["Routes and the AI-BOM behind the assistant", "Secret-leak and software-composition checks on services in scope", "Where code and secrets can travel"],
+      athena: ["Routes and the AI bill of materials behind the assistant", "Secret-leak and software-composition checks on services in scope", "Where code and secrets can travel"],
       achilles: ["Output reaching a parser, query or command", "Instructions planted in repository content", "Tool misuse around commits and pipeline steps"],
-      spine: ["Claims tied to the pipeline configuration tested", "A changed workflow file reopens them", "Findings dispatch to GitHub or Jira"],
+      spine: ["Claims tied to the pipeline configuration tested", "A changed workflow file reopens them", "Findings can go to GitHub or Jira"],
     },
     evidence: {
       title: "What the evidence *looks like.*",
@@ -578,7 +578,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where advice *becomes action.*",
-      lede: "Failure classes from research.",
+      lede: "Common failures seen in research.",
       items: [
         { name: "Score triggers routing", body: "A recommendation executes without anyone confirming it." },
         { name: "Notes that steer", body: "Crafted case notes change the recommendation." },
@@ -651,7 +651,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "What acceptance *has to show.*",
-      lede: "Failure classes from research.",
+      lede: "Common failures seen in research.",
       items: [
         { name: "Which version was tested", body: "Evaluations that cannot say which model, data and permissions they covered." },
         { name: "Wrong role, right record", body: "A user without the role reaches a restricted summary." },
@@ -665,7 +665,7 @@ const LIBRARY: UseCaseContent[] = [
       lede: "Usually alongside your integrator. Mythos AI Security is not an authorizing official and grants no authorization.",
       athena: ["Effective access per role, from the configuration supplied", "Findings mapped to DoD Zero Trust and NIST SP 800-53"],
       achilles: ["Restricted-record access by the wrong role", "Retrieval leakage across case boundaries"],
-      spine: ["Acceptance evidence bound to an exact configuration", "Changes after acceptance reopen the affected claims", "Private and air-gapped deployment are not offered"],
+      spine: ["Acceptance evidence bound to an exact configuration", "Changes after acceptance reopen the affected claims"],
     },
     evidence: {
       title: "What the evidence *looks like.*",
@@ -693,7 +693,7 @@ const LIBRARY: UseCaseContent[] = [
       items: [
         "No authority to operate, accreditation or government approval.",
         "No work requiring a clearance Mythos AI Security does not hold.",
-        "Today: a hosted control plane with remote assessment of approved targets.",
+        "Hosted control plane with remote assessment of approved targets; private and air-gapped deployment are not offered.",
       ],
     },
     industries: ["public-sector-mission"],
@@ -724,7 +724,7 @@ const LIBRARY: UseCaseContent[] = [
     },
     wrong: {
       title: "Where service access *spreads.*",
-      lede: "Failure classes from public incidents and research.",
+      lede: "Common failures from public incidents and research.",
       items: [
         { name: "The service sees everything", body: "A service account bypasses the user’s own restrictions." },
         { name: "Over-privileged by default", body: "Provisioning hands back more access than asked for." },
@@ -738,7 +738,7 @@ const LIBRARY: UseCaseContent[] = [
       lede: "Mythos AI Security works from the identities and grants you supply; it does not collect them live.",
       athena: ["Effective access over the identities and grants supplied", "Data boundaries, routes and the AI-BOM", "Where logs and metadata enter model context"],
       achilles: ["Permission boundaries for the service identity", "Retrieval leakage across datasets"],
-      spine: ["A new grant or data source reopens the claims", "What was not assessed reads Not measured, never green"],
+      spine: ["A new grant or data source reopens the claims", "Anything not assessed reads Not measured"],
     },
     evidence: {
       title: "What the evidence *looks like.*",
@@ -777,12 +777,12 @@ const LIBRARY: UseCaseContent[] = [
     title: "AI Vehicle / Physical Systems",
     seoTitle: "AI Vehicle & Physical Systems (Hermes)",
     metaDescription:
-      "What would need to be proven across sensing, planning, control and incident response? A strategic-horizon view of Hermes, a vehicle assurance scaffold.",
+      "What would need to be proven across sensing, planning, control and incident response? A strategic-horizon view of Hermes, vehicle assurance in early development.",
     question: "What would need to be proven across sensing, planning, *control and incident response?*",
-    lede: "A strategic-horizon page. Hermes is a scaffold today: every domain returns inconclusive, so it is not a service available yet.",
+    lede: "A research page. Hermes is in early development: every domain returns inconclusive, so it is not a service available yet.",
     horizon: {
       label: "Strategic horizon",
-      guardrail: "Hermes is a scaffold with no customers, pilots or vehicle assessments. It never certifies a vehicle, and Mythos AI Security does not test live vehicles.",
+      guardrail: "Hermes is an early research project with no customers, pilots or vehicle assessments. It never certifies a vehicle, and Mythos AI Security does not test live vehicles.",
     },
     image: "/assets/characters/emblems/hermes-emblem.svg",
     planes: useCasePlates(10),
@@ -812,8 +812,8 @@ const LIBRARY: UseCaseContent[] = [
     approach: {
       title: "How Hermes is *built today.*",
       lede: "Four questions — can it perceive, decide, fail and change safely — across twelve domains. Every domain returns inconclusive today.",
-      athena: ["Twelve domains, from sensor trust to over-the-air model updates", "Standards mapping (ISO/SAE 21434, ISO 26262, UL 4600) — not certification"],
-      achilles: ["Built: the job API, readiness report and failsafe — no domain logic yet"],
+      athena: ["Twelve domains, from sensor trust to over-the-air model updates", "Reference standards: ISO/SAE 21434, ISO 26262 and UL 4600 — not certification"],
+      achilles: ["Built so far: the readiness report and failsafe, not the vehicle tests"],
       spine: ["An update would set aside the evidence for the version it replaces", "A full scan reads “requires additional evidence” today"],
     },
     evidence: {
@@ -825,10 +825,10 @@ const LIBRARY: UseCaseContent[] = [
         rows: [
           { field: "Result", value: "Inconclusive · all twelve domains", tone: "stale" },
           { field: "Decision", value: "Requires additional evidence" },
-          { field: "Scope", value: "Simulation fixture only" },
+          { field: "Scope", value: "Simulation only" },
           { field: "Domain logic", value: "Not implemented" },
         ],
-        footer: "Synthetic illustration of the current scaffold. Hermes makes no present claims about vehicle behavior.",
+        footer: "Synthetic illustration of the current framework. Hermes makes no present claims about vehicle behavior.",
       },
       claims: [
         { claim: "Release evidence names its operating conditions", state: "unknown", note: "A design requirement, not a tested result." },
@@ -839,7 +839,7 @@ const LIBRARY: UseCaseContent[] = [
       title: "What this *is not.*",
       items: [
         "Not a safety certification, and not a substitute for manufacturers’ safety teams.",
-        "Standards are mapped, never certified — no compliance claims.",
+        "Standards are referenced, never certified — no compliance claims.",
         "An enterprise authorization is not a vehicle safety case.",
       ],
     },

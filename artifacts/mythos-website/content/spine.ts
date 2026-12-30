@@ -10,7 +10,7 @@ export const SPINE_COPY = {
   hero: {
     eyebrow: "SPINE · the assurance system of record",
     headline: "Continuous Assurance. *Evidence That Holds Together.*",
-    lede: "SPINE links claims, controls, authority, observations and decisions. When something material changes, dependent conclusions can be flagged for review, targeted revalidation, or contradiction.",
+    lede: "SPINE links claims, controls, authority, observations and decisions. When something material changes, dependent conclusions can be flagged for review, revalidated or marked contradicted.",
   },
   why: {
     eyebrow: "Why SPINE",
@@ -42,7 +42,7 @@ export const SPINE_COPY = {
     lede: "What a team or vendor says, what Mythos AI Security sees running, and what testing proves stay separate truths. Confidence is the strength of the weakest evidence — never a probability.",
     clocks: {
       title: "Two clocks, nothing overwritten",
-      body: "SPINE keeps when a source saw a fact apart from when that fact was held current — so you can ask what was true on any date, and what was known at the time.",
+      body: "SPINE records when a source saw a fact separately from when that fact held true — so you can ask what was true on any date, and what was known at the time.",
     },
     unknown: {
       question: "Does the model provider retain prompts sent by the assistant?",
@@ -93,12 +93,12 @@ export const SPINE_COPY = {
       },
       {
         name: "Vendor-asserted claims",
-        body: "What a vendor declares about a third-party AI caps at supported. Verified needs non-vendor technical evidence.",
+        body: "What a vendor declares about a third-party AI is never rated above “supported.” Verified needs non-vendor technical evidence.",
         icon: "/assets/evidence/change-event.svg",
       },
       {
         name: "Findings dispatch",
-        body: "Findings go to Jira, GitHub, ServiceNow and Splunk. A lost answer is looked for, not re-pushed, and a stop never waits on a connector.",
+        body: "Findings go to Jira, GitHub, ServiceNow and Splunk. An unconfirmed delivery is checked, not sent twice, and a stop never waits on a connector.",
         icon: "/assets/evidence/policy-authority-chain.svg",
       },
     ],
@@ -111,13 +111,13 @@ export const SPINE_COPY = {
   teams: {
     eyebrow: "Assurance teams and validity",
     title: "Four roles, *one evidence loop.*",
-    lede: "Red, blue, purple and evaluator are separate credentials, working inside defined, authorized scopes and feeding the same claims. Minotaur stands apart from all four, checking that the tests themselves are valid.",
-    minotaur: "Minotaur holds out scenarios, replays results and can hold a release on evidence quality. It is Mythos AI Security’ internal proving ground — not a fifth role and not a separate product.",
+    lede: "Red, blue, purple and evaluator use separate credentials, working inside defined, authorized scopes and feeding the same claims. Minotaur stands apart from all four, checking that the tests themselves are valid.",
+    minotaur: "Minotaur holds out scenarios, replays results and can hold a release on evidence quality. It is Mythos AI Security’s internal proving ground — not a fifth role and not a separate product.",
   },
   revalidate: {
     eyebrow: "Revalidation",
     title: "Changed condition, stale claim, *targeted retest.*",
-    lede: "Run the loop yourself: introduce a change, watch the claim go stale, then retest. Every state is a synthetic fixture you can reset.",
+    lede: "Run the loop yourself: introduce a change, watch the claim go stale, then retest. Every state is synthetic, and you can reset it.",
   },
   next: {
     eyebrow: "Keep going",

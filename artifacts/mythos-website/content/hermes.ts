@@ -21,15 +21,15 @@ export const HERMES_COPY = {
     eyebrow: "Hermes · physical AI assurance",
     headline: "Physical AI Deserves *Better Evidence.*",
     lede: "As AI moves beyond the screen, assurance must consider sensing, perception, planning, control, human interaction and system behavior in the physical world. Hermes extends the Mythos AI Security evidence philosophy toward these environments.",
-    scope: "Physical AI horizon · a scaffold today. Every domain returns inconclusive. Hermes never certifies a vehicle.",
+    scope: "Physical AI horizon · early development. Every domain returns inconclusive. Hermes never certifies a vehicle.",
   },
   status: {
     eyebrow: "Where Hermes stands",
     title: "An honest *starting point.*",
-    lede: "Hermes is the newest part of Mythos AI Security: the vehicle and fleet assurance engine, a scaffold today.",
+    lede: "Hermes is the newest part of Mythos AI Security: the vehicle and fleet assurance engine, in early development.",
     today: [
       "Four questions — can it perceive, decide, fail and change safely — across twelve domains",
-      "The job API, readiness report and failsafe are built and tested; a stand-down revokes the vehicle connector credential",
+      "The readiness report and failsafe are built and tested; a stand-down revokes vehicle access",
       "Every domain returns inconclusive, so a full scan reads “requires additional evidence”",
       "No customer deployments or pilots yet",
     ],
@@ -82,7 +82,7 @@ export const HERMES_LOOP: LoopStage[] = [
   {
     name: "Sense",
     uncertainty: "Sensors drift, degrade, disagree or are spoofed. The system can be confident about a world that isn’t there.",
-    consequence: "An obstacle missed, or one that doesn’t exist acted on.",
+    consequence: "A real obstacle missed, or a phantom one acted on.",
     question: "What does the system believe — and how would we know it was wrong?",
   },
   {
@@ -128,7 +128,7 @@ export const HERMES_LAYERS: OperatingLayer[] = [
     summary: "How the system chooses what to do — and what it falls back to when it can’t decide safely.",
     risks: ["Plans outside the safe envelope", "Fallbacks that never trigger", "Unsafe behavior at hand-over"],
     evidence: ["Envelope checks across scenarios", "Fallback activation records", "Hand-over timing"],
-    controls: ["Envelope enforcement", "Minimal-risk manoeuvre", "Human take-over paths"],
+    controls: ["Envelope enforcement", "Minimal-risk maneuver", "Human take-over paths"],
   },
   {
     id: "connectivity",

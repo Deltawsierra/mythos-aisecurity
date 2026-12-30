@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export interface MatrixRun {
   label: string;
-  /** Counts on one synthetic fixture: harmful blocked, harmful allowed, benign blocked, benign allowed. */
+  /** Counts on one synthetic sample: harmful blocked, harmful allowed, benign blocked, benign allowed. */
   stopped: number;
   missed: number;
   falseBlocks: number;
@@ -45,7 +45,7 @@ export function OutcomeMatrix({ runs }: { runs: MatrixRun[] }) {
             {r.label}
           </button>
         ))}
-        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Synthetic fixture</span>
+        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Synthetic sample</span>
       </div>
 
       <div className="mt-5 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">

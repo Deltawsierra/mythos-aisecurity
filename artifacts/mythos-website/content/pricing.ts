@@ -44,7 +44,7 @@ export const STARTING_OFFER = {
     { name: "Scope and boundary map", body: "What the workflow can reach: its data sources, tools, declared access and consequential paths." },
     { name: "Test and coverage record", body: "What was planned, attempted and completed, and what could not be measured." },
     { name: "Findings and repair requirements", body: "Every supported finding, in priority order, with what a fix must achieve and a review session with your owners." },
-    { name: "Evidence index", body: "The records behind each finding, with integrity hashes, and signed receipts where the platform path produces them." },
+    { name: "Evidence index", body: "The records behind each finding, with integrity hashes, and signed receipts where available." },
     { name: "Executive decision brief", body: "Restrictions, open findings, remaining uncertainty and a scoped recommendation. Your release owner decides." },
     { name: "Retest addendum", body: "Results for the agreed fixes once you submit an eligible repair, or a record that the retest was not performed." },
   ],
@@ -85,7 +85,7 @@ export const QUOTE_RULES = [
 export const MOTIONS = [
   { id: "assessment", name: "Assessment", lede: "Tests and reports.", body: "One workflow and one decision, with the evidence behind each finding and a retest once the fixes are in.", price: "From USD 15,000" },
   { id: "release", name: "Release Assurance", lede: "A recommendation bound to an exact deployment.", body: "The deployment decision tied to the fingerprint, policy and environment it was made on, reopened when agreed changes happen.", price: "Quoted separately" },
-  { id: "runtime", name: "Runtime Enforcement", lede: "Mediates supported paths.", body: "The Action Gate: policy as code, deny by default, permitting only the exact action approved, on supported paths.", price: "Quoted separately" },
+  { id: "runtime", name: "Runtime Enforcement", lede: "Mediates supported paths.", body: "The Action Gate: policy as code, deny by default, with approvals held to one exact action wherever your policy asks for it, on supported paths.", price: "Quoted separately" },
 ] as const;
 
 /** Additional work, each scoped and quoted on its own (specification change control). */
@@ -132,7 +132,7 @@ export const PRICING_FAQ = [
   },
   {
     q: "Is Economic Exposure included?",
-    a: "No. Economic Exposure has its own objectives and inputs and is scoped separately. It is decision support only: its feeds are fixtures until keys and a licence review, and it is not yet calibrated.",
+    a: "No. Economic Exposure has its own objectives and inputs and is scoped separately. It is decision support only: its feeds use sample data until access and licensing are settled.",
   },
   {
     q: "Do you certify AI as safe?",

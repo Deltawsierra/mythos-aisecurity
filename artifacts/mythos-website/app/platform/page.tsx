@@ -19,6 +19,7 @@ import { CoveragePanel } from "@/components/platform/CoveragePanel";
 import { OutputsGrid } from "@/components/platform/OutputsGrid";
 import { ReportPreview } from "@/components/platform/ReportPreview";
 import { OVERVIEW } from "@/content/platformOverview";
+import { CONSOLES } from "@/content/showcase";
 import { ATHENA_COVERAGE } from "@/content/athena";
 import { PROJECTS } from "@/content/platform";
 import { BACKDROPS, OLYMPUS_MEDIA, SCENES, scenePlanes } from "@/content/media";
@@ -93,6 +94,27 @@ export default function PlatformPage() {
         </Container>
       </section>
 
+      {/* The consoles */}
+      <section data-surface="ivory" aria-labelledby="consoles-title" className="pb-24 lg:pb-28">
+        <Container>
+          <SectionIntro id="consoles-title" eyebrow={o.consoles.eyebrow} title={<Accent text={o.consoles.title} />} lede={o.consoles.lede} caps />
+          <ul className="mt-12 grid gap-3 md:grid-cols-3" data-reveal-group>
+            {CONSOLES.map((x) => (
+              <li key={x.name} className="border border-rule bg-panel p-6">
+                <h3 className="font-display text-2xl text-fg">{x.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-muted">{x.body}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <Link href="/showcase" className="group inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-accent underline-offset-4 hover:underline">
+              Watch the console at work
+              <ArrowRight size={14} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       {/* P05 */}
       <section data-surface="parchment" aria-labelledby="authority-title" className="py-24 lg:py-28">
         <Container>
@@ -113,7 +135,7 @@ export default function PlatformPage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">Coverage manifest</p>
               <p className="mt-3 font-display text-3xl leading-tight text-fg">What was expected, observed and assessed — and what was not checked.</p>
               <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">
-                Coverage that falls short reads AUDIT_INCOMPLETE. It is never a compliance or certification verdict.
+                Coverage that falls short reads Audit incomplete. It is never a compliance or certification verdict.
               </p>
             </div>
             <CoveragePanel rows={ATHENA_COVERAGE.rows} unit="assets" note={ATHENA_COVERAGE.note} />

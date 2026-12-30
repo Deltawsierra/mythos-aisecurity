@@ -26,7 +26,6 @@ export function JourneyCauseway() {
   const [active, setActive] = useState(0);
   const manual = useRef(false);
   const stages = HOME_JOURNEY.stages;
-  const current = stages[active];
 
   useEffect(() => {
     const el = stageRef.current;
@@ -113,9 +112,9 @@ export function JourneyCauseway() {
       >
         <div aria-hidden="true" className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={layers.sky} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" data-drift="30" />
+          <img src={layers.sky} alt="" loading="lazy" className="absolute inset-y-0 -left-6 h-full w-[calc(100%+3rem)] max-w-none object-cover" data-drift="30" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={layers.mountains} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" data-drift="16" />
+          <img src={layers.mountains} alt="" loading="lazy" className="absolute inset-y-0 -left-6 h-full w-[calc(100%+3rem)] max-w-none object-cover" data-drift="16" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={layers.gorge} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -123,7 +122,7 @@ export function JourneyCauseway() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={layers.sunbeams} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 mix-blend-screen" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={layers.mist} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" data-drift="-40" />
+          <img src={layers.mist} alt="" loading="lazy" className="absolute inset-y-0 -left-6 h-full w-[calc(100%+3rem)] max-w-none object-cover" data-drift="-40" />
           {/* Ivory veils top and bottom: the bridge emerges from, and returns to, stone. */}
           <div className="absolute inset-x-0 top-0 h-[18%]" style={{ background: "linear-gradient(180deg, #ede4d5 0%, rgba(237,228,213,0) 100%)" }} />
           <div className="absolute inset-x-0 bottom-0 h-[20%]" style={{ background: "linear-gradient(0deg, #ede4d5 0%, rgba(237,228,213,0.6) 45%, rgba(237,228,213,0) 100%)" }} />
@@ -180,25 +179,38 @@ export function JourneyCauseway() {
       {/* From md up the stage card rides up onto the bridge arches (~63% down the scene), so it is
           in view while the stages advance rather than arriving after them. */}
       <Container className="relative z-10 pb-12 md:-mt-[min(20.5vw,394px)] lg:pb-14">
-        <div id="journey-detail" aria-live="polite" className="mx-auto max-w-4xl">
-          <div key={current.id} className="lc-fade grid gap-6 border border-rule bg-cream/90 p-6 shadow-[0_24px_50px_-36px_rgba(22,26,28,0.45)] sm:p-8 md:grid-cols-[1.3fr_1fr]">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">
-                Stage {active + 1} of {stages.length} · {current.name}
-              </p>
-              <h3 className="mt-2 font-display text-3xl leading-tight text-fg">{current.line}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{current.body}</p>
-            </div>
-            <dl className="grid content-start gap-4 border-t border-rule pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-              <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Evidence produced</dt>
-                <dd className="mt-1 font-display text-xl text-fg">{current.produces}</dd>
+        <div className="mx-auto max-w-4xl">
+          {/* Every stage shares one grid cell, so the card is always as tall as the
+              longest stage and the page below never shifts as the stages advance. */}
+          <div id="journey-detail" aria-live="polite" className="grid">
+            {stages.map((stage, i) => (
+              <div
+                key={stage.id}
+                aria-hidden={i !== active}
+                className={cn(
+                  "col-start-1 row-start-1 grid content-start gap-6 border border-rule bg-cream/90 p-6 shadow-[0_24px_50px_-36px_rgba(22,26,28,0.45)] sm:p-8 md:grid-cols-[1.3fr_1fr]",
+                  i === active ? "lc-fade" : "invisible",
+                )}
+              >
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-accent">
+                    Stage {i + 1} of {stages.length} · {stage.name}
+                  </p>
+                  <h3 className="mt-2 font-display text-3xl leading-tight text-fg">{stage.line}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{stage.body}</p>
+                </div>
+                <dl className="grid content-start gap-4 border-t border-rule pt-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Evidence produced</dt>
+                    <dd className="mt-1 font-display text-xl text-fg">{stage.produces}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Led by</dt>
+                    <dd className="mt-1 text-[15px] font-semibold text-accent">{stage.led}</dd>
+                  </div>
+                </dl>
               </div>
-              <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Led by</dt>
-                <dd className="mt-1 text-[15px] font-semibold text-accent">{current.led}</dd>
-              </div>
-            </dl>
+            ))}
           </div>
           {/* Backed in ivory: on wide screens this line lands on the mist and waterfalls. */}
           <p className="mx-auto mt-6 flex w-fit max-w-full flex-wrap items-center justify-center gap-2 bg-cream/85 px-4 py-2 text-center text-sm text-fg-muted backdrop-blur-sm">

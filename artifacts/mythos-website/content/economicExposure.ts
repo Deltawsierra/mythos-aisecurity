@@ -18,7 +18,7 @@ export const EE_COPY = {
     eyebrow: "SPINE · Economic Exposure",
     headline: "Evidence-Backed Economic Exposure. *Better Business Decisions.*",
     lede: "AI risk quantification you can take apart: SPINE Economic Exposure connects observed AI behavior and validated technical findings to the business processes they touch, and prices the loss as a range with its sources — assumptions, uncertainty, mitigation cost and remaining risk in view before anyone decides.",
-    scope: "Decision support only. External feeds are fixtures until keys and a licence review, with no calibration or back-testing yet. Every figure here is a synthetic example.",
+    scope: "Decision support only. External feeds use sample data until access and licensing are settled. Every figure here is a synthetic example.",
   },
   chain: {
     eyebrow: "From evidence to consequence",
@@ -34,6 +34,11 @@ export const EE_COPY = {
     eyebrow: "Modeled exposure ranges",
     title: "Ranges, *never a single number.*",
     lede: "100,000 seeded Monte Carlo draws give P10, P50, P90, the mean and a severe-but-plausible tail. Single-event and annual loss are kept apart; switch between them.",
+  },
+  questions: {
+    eyebrow: "In the console",
+    title: "Words first, *then the figure.*",
+    lede: "The console opens with four questions about one deployment. Each is answered in a plain sentence before its number.",
   },
   remediation: {
     eyebrow: "Remediation economics",
@@ -85,7 +90,7 @@ export const EE_SOURCE_TYPES = [
   { name: "Calculated", body: "Derived from other inputs, with the method recorded." },
   { name: "Official public", body: "Published public statistics." },
   { name: "Industry benchmark", body: "Sector reference figures, used with care." },
-  { name: "Expert estimate", body: "Judgement, named and dated." },
+  { name: "Expert estimate", body: "Judgment, named and dated." },
   { name: "Unknown", body: "Missing — shown as missing, never filled in quietly." },
 ] as const;
 
@@ -190,10 +195,17 @@ export const EE_VALIDITY: RecordRow[] = [
   { field: "Most sensitive variables", value: "Attempt frequency; loss per event" },
   { field: "Unknown variables", value: "Detection time after hours" },
   { field: "Data freshness", value: "Volumes as of September" },
-  { field: "Feeds", value: "Fixtures until keys and a licence review" },
-  { field: "Calibration", value: "Not calibrated or back-tested yet" },
+  { field: "Feeds", value: "Sample data until access and licensing are settled" },
   { field: "Reproduction", value: "seed 4417 · result hash recorded" },
 ];
+
+/** The four questions the console's Economics page opens with. */
+export const EE_QUESTIONS = [
+  { q: "What could a bad year cost?", a: "And is that inside the line you accept? An owner sets the line, and a second person confirms it." },
+  { q: "How sure is the figure?", a: "The grade, the sources, and how much of the range rests on estimates." },
+  { q: "What would insurance leave?", a: "What your policies would pay in the same scenarios, and what would stay with you." },
+  { q: "What changed since?", a: "News from outside that bears on the result, and the losses you have recorded since it was made." },
+] as const;
 
 export const EE_FAQ = [
   {
@@ -210,11 +222,11 @@ export const EE_FAQ = [
   },
   {
     q: "Where do the inputs come from?",
-    a: "From your data, what Mythos AI Security observed, public sources, benchmarks and named expert estimates — each labelled and graded. Public feeds are fixtures until keys and a licence review; breach figures are priors, never multipliers.",
+    a: "From your data, what Mythos AI Security observed, public sources, benchmarks and named expert estimates — each labeled and graded. Public feeds use sample data until access and licensing are settled; breach figures are priors, never multipliers.",
   },
   {
     q: "Can we trust a range that rests on estimates?",
-    a: "Only as far as its grade says. Each result shows how much is customer-specific, benchmark-derived or estimated, and which variables move it most. It is not yet calibrated or back-tested.",
+    a: "Only as far as its grade says. Each result shows how much is customer-specific, benchmark-derived or estimated, and which variables move it most.",
   },
   {
     q: "Is every figure signed and priced?",

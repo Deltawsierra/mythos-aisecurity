@@ -499,7 +499,7 @@ export const INDUSTRIES: IndustryContent[] = [
     hero: {
       eyebrow: "Systems Integrators & AI Vendors",
       headline: "Build Customer Trust Into *Every Deployment.*",
-      lede: "Give buyers and delivery teams a repeatable way to define scope, validate permissions, produce evidence and retest changes before handoff.",
+      lede: "Give buyers and delivery teams a repeatable way to define scope, validate permissions, produce evidence and retest changes before hand-off.",
       primaryCta: { label: "Discuss a Partnership", href: "/contact?intent=partner" },
       planes: scenePlanes(SCENES.integratorsVendors, "55% 50%"),
     },
@@ -520,7 +520,7 @@ export const INDUSTRIES: IndustryContent[] = [
       items: [
         { product: "Athena", does: "Maps what the delivered system can reach, including connectors and model routes.", output: "Hand-off access map" },
         { product: "Achilles", does: "Tests permissions and behavior before hand-off, against the agreed scope.", output: "Release findings and retests" },
-        { product: "SPINE", does: "Caps vendor-asserted claims at supported and keeps the evidence current after delivery.", output: "Signed receipts and change records" },
+        { product: "SPINE", does: "Never rates a vendor’s own claim above “supported,” and keeps the evidence current after delivery.", output: "Signed receipts and change records" },
       ],
     },
     impact: {
@@ -608,7 +608,7 @@ export const SOLUTIONS_HUB = {
   standards: {
     eyebrow: "Frameworks by sector",
     title: "Mapped where built, *referenced everywhere else.*",
-    lede: "Findings are mapped to a small set of frameworks today. Sector frameworks are referenced so evidence can support your reviews — never as certification.",
+    lede: "Findings are mapped to a small set of frameworks today. Other sector frameworks are referenced so evidence can support your reviews — never as certification.",
   },
 } as const;
 

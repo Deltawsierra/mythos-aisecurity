@@ -5,8 +5,7 @@
  * offline, every past version readable; the dashboard downloads them and
  * checks the bytes against their hash. Athena evidence packs are Ed25519-
  * signed with Merkle inclusion proofs (standalone verifier); Achilles packs
- * are HMAC-anchored, and Achilles scan results are not yet signed into the
- * record (planned). Findings dispatch to Jira, GitHub, ServiceNow and
+ * are HMAC-anchored, and Achilles scan results are signed and join the record. Findings dispatch to Jira, GitHub, ServiceNow and
  * Splunk. No Evidence API, Incident Pack or Vendor Packet. Synthetic data.
  */
 import type { ExplorerClaim } from "@/components/platform/ReceiptExplorer";
@@ -134,7 +133,7 @@ export const EVIDENCE_OUTPUTS = [
   { name: "Signed engine evidence packs", status: "Available", body: "Athena packs: Ed25519 with Merkle inclusion proofs, standalone verifier." },
   { name: "Findings dispatch", status: "Available", body: "To Jira, GitHub, ServiceNow and Splunk; a stop never waits on one." },
   { name: "Achilles evidence packs", status: "Available", body: "HMAC-anchored and redacted to content hashes in storage." },
-  { name: "Signed Achilles scan results", status: "Planned", body: "So Achilles results enter the platform record alongside receipts." },
+  { name: "Signed Achilles scan results", status: "Available", body: "Achilles signs what a scan found, and the result joins the platform record as findings." },
 ] as const;
 
 export const EVIDENCE_SIGNOFF: TimelineEvent[] = [

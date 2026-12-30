@@ -11,6 +11,7 @@ import {
   FinalVista,
   ProofSection,
   SectorsSection,
+  ShowcaseSection,
   TeamsSection,
   TruthSection,
 } from "@/components/home/HomeSections";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <ConsequenceSection />
       <SectorsSection />
       <ProofSection />
+      <ShowcaseSection />
       <EngageSection />
       <FinalVista />
     </PageMotion>

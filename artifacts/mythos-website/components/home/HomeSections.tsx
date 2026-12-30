@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, Play } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Accent, plain } from "@/components/ui/Headline";
@@ -19,9 +19,11 @@ import {
   HOME_FINAL,
   HOME_PROOF,
   HOME_SECTORS,
+  HOME_SHOWCASE,
   HOME_TEAMS,
   HOME_TRUTH,
 } from "@/content/home";
+import { AFTER_HOURS } from "@/content/showcase";
 import { CTA } from "@/lib/constants";
 
 /** H06 — SPINE truth on parchment: the proof surface after the dark reveal. */
@@ -204,6 +206,38 @@ export function ProofSection() {
             </div>
           </div>
           <ReportPreview />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** The showcase film, one click away; the page itself loads only a still. */
+export function ShowcaseSection() {
+  return (
+    <section data-surface="parchment" aria-labelledby="showcase-title" className="relative pb-20 pt-8 lg:pb-24">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+          <Link
+            href="/showcase#after-hours-title"
+            className="group relative block border border-rule bg-charcoal shadow-[0_40px_80px_-50px_rgba(18,21,23,0.9)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze/60"
+            data-reveal
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={AFTER_HOURS.poster} alt="" width={1280} height={720} loading="lazy" className="aspect-video w-full" />
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-champagne to-antique-gold px-5 py-2.5 text-sm font-semibold text-charcoal transition-transform group-hover:-translate-y-0.5">
+              <Play size={14} aria-hidden="true" fill="currentColor" />
+              Watch After Hours, 7:41
+            </span>
+          </Link>
+          <div>
+            <SectionIntro id="showcase-title" eyebrow={HOME_SHOWCASE.eyebrow} title={<Accent text={HOME_SHOWCASE.headline} />} lede={HOME_SHOWCASE.lede} caps />
+            <div className="mt-8">
+              <Button href="/showcase" variant="secondary" size="md">
+                See the showcase
+              </Button>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

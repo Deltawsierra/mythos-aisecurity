@@ -76,7 +76,7 @@ export const SITUATIONS: Situation[] = [
     meaning:
       "Before an AI system is connected to real information or real actions, decide what it needs to read and what it is allowed to do. Problems are cheaper to prevent at this stage than to fix after launch.",
     example:
-      "A company plans a customer-service assistant. It needs to read customer enquiries. It does not need to change account details or issue refunds, so it should not be given that power.",
+      "A company plans a customer-service assistant. It needs to read customer inquiries. It does not need to change account details or issue refunds, so it should not be given that power.",
     examine:
       "We review the proposed workflow and test the agreed limits in an authorized test environment, with test data and test accounts, before it touches live systems.",
     evidence:
@@ -144,7 +144,7 @@ export const SITUATIONS: Situation[] = [
   },
   {
     id: "supplier",
-    tag: "Bought-in AI",
+    tag: "Purchased AI",
     question: "Do you use AI supplied by another company?",
     short: "Check your own setup, not just the supplier's promises.",
     meaning:
@@ -185,7 +185,7 @@ export const SITUATIONS: Situation[] = [
       "We help close a defined gap without repeating work already covered, alongside the people who know your systems. Findings can go straight into the tools your team already uses to track work, such as Jira, GitHub, ServiceNow or Splunk.",
     evidence: "Findings your technical team can review, in priority order, with a clear line between our scope and theirs.",
     board: "Who owns this risk, and where does our current testing stop?",
-    ifNot: "No security team? Tell us who runs your technology. We agree the right people and scope before any testing.",
+    ifNot: "No security team? Tell us who runs your technology. We agree on the right people and scope before any testing.",
   },
   {
     id: "changes",
@@ -206,7 +206,7 @@ export const SITUATIONS: Situation[] = [
 /** The engagement in six plain steps. */
 export const STEPS = [
   { title: "Agree on one workflow", body: "Choose the AI workflow or system that matters most, and agree in writing what may be tested, how and when." },
-  { title: "Test it", body: "We test within those limits in an authorized environment. Testing can be paused or stopped at any point, and nothing in our system can block a stop." },
+  { title: "Test it", body: "We test within those limits in an authorized environment. Testing can be paused or stopped at any point, and a stop goes ahead of everything else our system is doing." },
   { title: "Explain the findings", body: "In plain English for leaders, with the technical detail and records for your team." },
   { title: "Your team makes changes", body: "You decide what to fix and how. Mythos AI Security does not change your systems." },
   { title: "Retest the agreed fixes", body: "We repeat the checks. A finding closes only when the retest shows the failure no longer happens under the tested conditions." },
@@ -294,7 +294,7 @@ export const BUYER_QUESTIONS: PlainFaq[] = [
   },
   {
     q: "What if an incident is happening right now?",
-    a: "Contact your incident-response team or provider straight away. A planned assessment is not emergency response.",
+    a: "Contact your incident-response team or provider right away. A planned assessment is not emergency response.",
   },
 ];
 

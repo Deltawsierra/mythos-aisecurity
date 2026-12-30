@@ -17,7 +17,7 @@ export const OVERVIEW = {
     answers: [
       {
         question: "What exists?",
-        answer: "Athena discovers the endpoints and routes in scope; SPINE's route map sets declared against inferred, with shadow nodes — and coverage gaps are reported as plainly as findings.",
+        answer: "Athena discovers the endpoints and routes in scope; SPINE's route map compares declared routes with inferred ones — and coverage gaps are reported as plainly as findings.",
         href: "/platform/athena",
         product: "Athena · SPINE",
       },
@@ -50,12 +50,17 @@ export const OVERVIEW = {
   architecture: {
     eyebrow: "System architecture",
     title: "Not five products. *One system with five roles.*",
-    lede: "Athena and Achilles feed SPINE, the system of record. Minotaur measures the engines and governs release. Hermes, a scaffold today, carries the model to vehicles. Mythos Core runs underneath every engine.",
+    lede: "Athena and Achilles feed SPINE, the system of record. Minotaur measures the engines and governs release. Hermes, in early development, carries the model to vehicles. Mythos Core runs underneath every engine.",
+  },
+  consoles: {
+    eyebrow: "The consoles",
+    title: "A console for each. *One stop for all three.*",
+    lede: "Athena, Achilles and Minotaur each have a console of their own. A Permissions page sets what each engine may do, and the engines enforce it. One page stops all three engines.",
   },
   lifecycle: {
     eyebrow: "The assurance lifecycle",
     title: "Discover. Understand. Test. *Prove. Revalidate.*",
-    lede: "One sentence and one artifact per stage. Beneath the broader resilience journey, this is the workflow every report follows.",
+    lede: "One sentence and one artifact per stage. This is the workflow every report follows.",
   },
   authority: {
     eyebrow: "Authority and effect",

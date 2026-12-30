@@ -38,7 +38,7 @@ export function ValidityCard({ fields, versions, title }: { fields: string[]; ve
         </button>
       </figcaption>
       <dl className="divide-y divide-rule" aria-live="polite">
-        <div className="grid grid-cols-[10rem_1fr] gap-4 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-muted sm:grid-cols-[12rem_1fr_1fr]">
+        <div className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-4 min-[380px]:grid-cols-[10rem_1fr] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-fg-muted sm:grid-cols-[12rem_1fr_1fr]">
           <span>Field</span>
           <span>
             {current.label} · {current.date}
@@ -52,7 +52,7 @@ export function ValidityCard({ fields, versions, title }: { fields: string[]; ve
         {fields.map((field) => {
           const changed = compare && current.fields[field] !== previous.fields[field];
           return (
-            <div key={field} className={cn("grid grid-cols-[10rem_1fr] gap-4 px-6 py-3 text-sm sm:grid-cols-[12rem_1fr_1fr]", changed && "bg-state-stale/10")}>
+            <div key={field} className={cn("grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-4 min-[380px]:grid-cols-[10rem_1fr] px-6 py-3 text-sm sm:grid-cols-[12rem_1fr_1fr]", changed && "bg-state-stale/10")}>
               <dt className="text-fg-muted">{field}</dt>
               <dd className="text-fg">
                 {current.fields[field]}

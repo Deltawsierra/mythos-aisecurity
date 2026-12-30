@@ -114,7 +114,7 @@ export const HOME_JOURNEY = {
 export const HOME_CYCLE = {
   eyebrow: "Beneath the journey",
   headline: "Assurance Is a Cycle, *Not a Checkbox.*",
-  lede: "Discover → Understand → Test → Prove → Revalidate is the operational proof workflow beneath every stage of the broader resilience journey.",
+  lede: "Discover → Understand → Test → Prove → Revalidate is the workflow beneath every stage of the journey.",
   rows: {
     discover: { produces: "System map and coverage", owner: "Athena", journey: "Discover" },
     understand: { produces: "Authority chain", owner: "Athena · SPINE", journey: "Understand" },
@@ -167,7 +167,7 @@ export const HOME_TRUTH = {
 export const HOME_TEAMS = {
   eyebrow: "Red · Blue · Purple · Evaluator",
   headline: "Stronger Together, *Tested From Every Angle.*",
-  lede: "Adversarial challenge, defense, shared learning and independent scoring run as separate credentials — inside defined, authorized test scopes.",
+  lede: "Adversarial challenge, defense, shared learning and independent scoring run under separate credentials — inside defined, authorized test scopes.",
   teams: [
     {
       id: "red",
@@ -249,6 +249,12 @@ export const HOME_PROOF = {
   eyebrow: "Buyer proof",
   headline: "Inspect the Evidence, *Not Just the Claim.*",
   lede: "See what a Mythos AI Security review can produce: scope, findings, effect traces, claim status, remediation paths and decision support.",
+} as const;
+
+export const HOME_SHOWCASE = {
+  eyebrow: "Showcase",
+  headline: "One Night, One Phone Call, *One Gate That Held.*",
+  lede: "Watch Athena, Achilles and SPINE work through a night at an invented company, on the real console.",
 } as const;
 
 /** H11 — the engagement path, from data/engagementSteps (titles shortened). */

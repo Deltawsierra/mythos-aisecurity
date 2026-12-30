@@ -41,6 +41,9 @@ export function MegaMenu({
   // True between pointerdown and click so a mouse press doesn't also trigger
   // focus-open (which would fight the click toggle).
   const pointerPressRef = useRef(false);
+  // True while Escape hands focus back to the trigger, so that focus doesn't
+  // reopen the menu it just closed.
+  const returningFocusRef = useRef(false);
   const columns = node.columns ?? [];
   const wide = columns.length > 1 || !!node.feature;
   const panelId = `mega-${node.label.toLowerCase()}`;
@@ -60,7 +63,11 @@ export function MegaMenu({
       if (e.key === "Escape") {
         const focusInside = containerRef.current?.contains(document.activeElement);
         onClose();
-        if (focusInside) triggerRef.current?.focus();
+        if (focusInside) {
+          returningFocusRef.current = true;
+          triggerRef.current?.focus();
+          returningFocusRef.current = false;
+        }
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -108,7 +115,7 @@ export function MegaMenu({
         if (e.pointerType === "mouse") onScheduleClose();
       }}
       onFocus={() => {
-        if (!pointerPressRef.current) onOpen();
+        if (!pointerPressRef.current && !returningFocusRef.current) onOpen();
       }}
       onBlur={(e) => {
         if (!containerRef.current?.contains(e.relatedTarget as Node)) onClose();

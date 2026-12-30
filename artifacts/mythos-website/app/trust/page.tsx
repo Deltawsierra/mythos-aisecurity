@@ -34,29 +34,28 @@ const SCOPE_NAMES = [
 ];
 
 const IN_PLACE = [
-  { name: "Scope checked at launch", body: "Every scan passes one gate that checks target bounds, consent, the engagement’s authority and its testing window before it starts." },
+  { name: "Scope checked at launch", body: "Every scan passes one gate that checks target bounds, consent, the engagement’s authority and its testing window before it starts. Retests and command-line scans ask for permission too." },
   { name: "Constrained network reach", body: "Outbound traffic goes only to allowlisted destinations, with pinned DNS, size and time ceilings, and credentials stripped across origins." },
-  { name: "A stop always gets through", body: "No control, failed read, flood or kill switch may block, delay or drop a stop, pause or revoke. Every engine tests this." },
+  { name: "Stops go first", body: "Pause, stop and revoke go ahead of scans, imports and sign-ins, and a scan’s stop is sent again until the engine confirms it. One page stops Athena, Achilles and Minotaur together." },
   { name: "Three-tier failsafe", body: "Pause, stand-down and terminate are signed operator commands. Stand-down, release and terminate need two distinct operators." },
-  { name: "Signed, verifiable evidence", body: "Receipts are DSSE-signed and verify offline; Athena evidence packs are Ed25519-signed with Merkle proofs. That proves origin, not correctness." },
+  { name: "Signed, verifiable evidence", body: "Receipts are DSSE-signed and verify offline; Athena evidence packs are Ed25519-signed with Merkle proofs, and Achilles signs its scan results. That proves origin, not correctness." },
   { name: "An attributed record", body: "Every outbound effect is a row in a hash-chained ledger with the authority it ran under. Approvals and remediation checks are chained too." },
   { name: "No raw secrets in evidence", body: "Achilles evidence is redacted to content hashes in storage, and a leaked customer secret is reported as a masked fingerprint." },
-  { name: "Pinned, guarded core", body: "Every engine pins Mythos-Core by commit behind a pin guard, and an advisories register fails CI on an affected version." },
+  { name: "Two people turn blocking on", body: "The request gateway blocks traffic only after two named people sign for it. One person can turn blocking off with one press." },
+  { name: "Files wait for a person", body: "A file a customer hands in stays in quarantine, unread, until an operator admits it. The record keeps who brought it, its origin and its digest." },
+  { name: "Your own sign-in", body: "People can sign in to the console through your own SAML 2.0 or OpenID Connect provider, with the rights an administrator gave them." },
+  { name: "Pinned, guarded core", body: "Every engine uses a fixed version of our shared core, and its checks fail on a version with a known advisory." },
   { name: "Secret scanning, safe loading", body: "Secret scanning with push protection runs in CI. Models load as data-only JSON with a checksum — never pickle." },
   { name: "A restore drill", body: "Backups are tested by a drill that actually restores one, and a chain-birth registry detects a wiped and reseeded chain." },
-  { name: "Runs on Windows", body: "Every repository’s CI includes a Windows run, and stop paths are checked on Windows first." },
-  { name: "Honest states", body: "A vendor’s statement caps at supported, unknown never counts as a pass, and an empty or unfinished scan never reads as Ready." },
+  { name: "Runs on Windows", body: "Every engine is tested on Windows, and stop controls are checked there first." },
+  { name: "Honest states", body: "A vendor’s statement is never rated above “supported,” unknown never counts as a pass, and an empty or unfinished scan never reads as Ready." },
 ];
 
 const DESIGNED = [
   "External anchoring of the engine record — designed, not built",
   "Runtime monitor-coverage measurement",
-  "An enforcing request gateway — today it is monitor-only and fails open",
   "A customer-run or third-party identity collector",
-  "Achilles scan results signed into the platform record",
   "An independent witness of external effects",
-  "Safe, isolated intake of customer files",
-  "Dashboard sign-in through the backend’s accounts and roles",
 ];
 
 const RESPONSIBILITIES = [

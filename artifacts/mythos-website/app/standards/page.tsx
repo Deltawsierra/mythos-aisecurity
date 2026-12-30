@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { socialImage } from "@/lib/social";
-import { Check, Hourglass, Minus } from "lucide-react";
+import { Check, Minus } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Accent } from "@/components/ui/Headline";
 import { PageMotion } from "@/components/motion/PageMotion";
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 const LADDER = [
   { name: "Mapped", body: "Findings are tagged to the controls they touch, in four frameworks plus vertical packs. Evidence of gaps — self-reported, not audited.", Icon: Check, tone: "border-state-verified text-state-verified-ink" },
-  { name: "Referenced", body: "Frameworks scoping draws on so evidence can support your own reviews. No mapping is claimed.", Icon: Minus, tone: "border-rule text-fg-muted" },
+  { name: "Referenced", body: "Frameworks used in scoping so evidence can support your own reviews. No mapping is claimed.", Icon: Minus, tone: "border-rule text-fg-muted" },
   { name: "Certified", body: "Not offered. Mythos AI Security does not certify, attest or declare compliance with any framework.", Icon: Minus, tone: "border-state-contradicted text-state-contradicted-ink" },
 ];
 
@@ -45,12 +45,11 @@ const REFERENCED = [
 ];
 
 const INTEROP = [
-  { name: "DSSE envelopes", inUse: true },
-  { name: "Ed25519 signatures", inUse: true },
-  { name: "Merkle inclusion proofs", inUse: true },
-  { name: "OpenTelemetry GenAI conventions", inUse: true },
-  { name: "ISO 4217 currencies", inUse: true },
-  { name: "OPA or Cedar policy adapter", inUse: false },
+  { name: "DSSE envelopes" },
+  { name: "Ed25519 signatures" },
+  { name: "Merkle inclusion proofs" },
+  { name: "OpenTelemetry GenAI conventions" },
+  { name: "ISO 4217 currencies" },
 ];
 
 /** Standards & Control Mapping — Launch Guide §04 /standards. */
@@ -74,7 +73,7 @@ export default function StandardsPage() {
       {/* Ladder */}
       <section data-surface="ivory" aria-labelledby="ladder-title" className="pb-24 pt-10">
         <Container>
-          <SectionIntro id="ladder-title" eyebrow="Three different things" title={<Accent text="Mapping, reference, *certification.*" />} lede="Only the first is something Mythos AI Security does." caps />
+          <SectionIntro id="ladder-title" eyebrow="Three different things" title={<Accent text="Mapping, reference, *certification.*" />} lede="Mythos AI Security maps and references. It does not certify." caps />
           <ol className="mt-12 grid gap-3 md:grid-cols-3" data-reveal-group>
             {LADDER.map(({ name, body, Icon, tone }) => (
               <li key={name} className="border border-rule bg-panel p-6">
@@ -93,10 +92,10 @@ export default function StandardsPage() {
       <section data-surface="parchment" aria-labelledby="mapped-title" className="py-24 lg:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <SectionIntro id="mapped-title" eyebrow="Mapping built" title={<Accent text="Four frameworks, *touched not satisfied.*" />} caps />
+            <SectionIntro id="mapped-title" eyebrow="Mapping built" title={<Accent text="Four frameworks mapped, *none marked satisfied.*" />} caps />
             <p className="mt-6 text-[15px] leading-relaxed text-fg-muted">
-              A mapped control is one a finding touches — never one Mythos AI Security marks as satisfied. The map shows evidence of gaps. Separately, Minotaur maps
-              its own benchmarks to 15 standards and 86 clauses, with no badges.
+              A mapped control is one a finding touches — never one Mythos AI Security marks as satisfied. The map shows evidence of gaps. Separately, Minotaur
+              keeps a map of 20 standards and 112 clauses that names the test behind each clause, or what is missing, with no badges.
             </p>
           </div>
           <ul className="divide-y divide-rule border-y border-rule" data-reveal-group>
@@ -149,13 +148,8 @@ export default function StandardsPage() {
             <ul className="mt-8 flex flex-wrap gap-2">
               {INTEROP.map((f) => (
                 <li key={f.name} className="inline-flex items-center gap-1.5 border border-rule bg-panel px-3 py-1.5 text-[13px] text-fg">
-                  {f.inUse ? (
-                    <Check size={12} aria-hidden="true" className="text-state-verified-ink" />
-                  ) : (
-                    <Hourglass size={12} aria-hidden="true" className="text-state-stale-ink" />
-                  )}
+                  <Check size={12} aria-hidden="true" className="text-state-verified-ink" />
                   {f.name}
-                  {!f.inUse && <span className="text-fg-muted">(planned)</span>}
                 </li>
               ))}
             </ul>
@@ -164,7 +158,7 @@ export default function StandardsPage() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Not listed, on purpose</p>
             <p className="mt-3 text-[15px] leading-relaxed text-fg">
               SOC 2, ISO/IEC 27001, PCI DSS, HIPAA, HITRUST, GDPR, CMMC and FedRAMP are not mapped. A supplier’s SOC 2 report can be recorded as a vendor-asserted claim,
-              which caps at supported — never as a Mythos AI Security result.
+              rated “supported” at most — never as a Mythos AI Security result.
             </p>
           </div>
         </Container>

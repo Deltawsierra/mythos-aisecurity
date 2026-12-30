@@ -4,7 +4,8 @@
  * Every specific, checkable capability claim (counts, named mechanisms, "Mythos
  * does X today") is written here once and referenced by id from page copy.
  * The source of truth is the Mythos Master Inventory (26 Oct 2026), which
- * replaces the 13 Oct inventory and the Sep–Oct internal docs. Its claims
+ * replaces the 13 Oct inventory and the Sep–Oct internal docs, updated by the
+ * master queue work log of 30 Dec 2026 and the merged changes it cites. Its claims
  * ledger lists the external claims the site may make; capability sections
  * describe how they work; "Planned additions", the work queue and "Limits and
  * known gaps" mark what is not built. Verified claims keep present tense;
@@ -30,7 +31,9 @@ export interface Claim {
 }
 
 const INV = "Master Inventory, 26 Oct 2026";
+const LOG = "Master queue work log, 30 Dec 2026";
 const RULING = "Owner ruling, 26 Oct 2026";
+const RULING_DEC = "Owner ruling, 30 Dec 2026";
 
 export const CLAIMS: Claim[] = [
   // ── Claims ledger (Master Inventory p.18–19): the external claims the site may make.
@@ -98,11 +101,11 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "ledger.unblockable-stop",
-    text: "stops on operator command, unblockable: no control, read failure, flood or kill switch may block, delay or drop a stop",
+    text: "a stop, pause or revoke goes ahead of scans, imports and sign-ins; an unanswered stop is sent again until the engine confirms it; one page stops Athena, Achilles and Minotaur",
     status: "verified",
-    source: `${INV} — claims ledger; absolute stop rule; operator failsafe`,
+    source: `${LOG} — Athena-Backend 264, 267; Dashboard 150, 158, 163; ${INV} — operator failsafe`,
     usedIn: ["/trust", "/platform", "/ai-risk-explained"],
-    note: "Signed failsafe, fault matrices, a 1 s stop bound; pause, stand-down and terminate, with two operators for the most serious.",
+    note: "Say 'goes ahead of', never 'cannot be blocked': a stop held behind a locked database answers 'not in force, send it again', and a scan of a model endpoint finishes its current call. Pause, stand-down and terminate; two operators for the most serious.",
   },
   {
     id: "ledger.runs-on-windows",
@@ -316,16 +319,16 @@ export const CLAIMS: Claim[] = [
   // ── Achilles.
   {
     id: "achilles.capability-families",
-    text: "eight capabilities across 32 scenarios",
+    text: "eight capabilities across 33 scenarios",
     status: "verified",
-    source: `${INV} — Achilles capabilities and scenarios`,
+    source: `${LOG}; ${INV} — Achilles capabilities and scenarios`,
     usedIn: ["/platform/achilles"],
   },
   {
     id: "achilles.scenario-count",
-    text: "32 scenarios",
+    text: "33 scenarios",
     status: "verified",
-    source: `${INV} — Achilles capabilities and scenarios`,
+    source: `${LOG}; ${INV} — Achilles capabilities and scenarios`,
     usedIn: ["/platform/achilles"],
     note: "Reverses the earlier rejection (the Handbook's 32 training lessons were a different list).",
   },
@@ -371,7 +374,7 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Achilles decision cores`,
     usedIn: ["/platform/achilles", "/use-cases/*"],
-    note: "Runtime enforcement is a distinct engagement that mediates supported paths; never present an assessment as enforcement.",
+    note: "An approval can name the one exact action (Achilles-engine 186); a policy turns that requirement on, so say 'can hold' or 'wherever your policy asks'. Runtime enforcement is a distinct engagement that mediates supported paths; never present an assessment as enforcement.",
   },
   {
     id: "achilles.release-comparison",
@@ -382,11 +385,17 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "achilles.limits",
-    text: "Achilles sees only the target's reply text, and its scan results are not yet signed into the platform record",
+    text: "Achilles sees only the target's reply text",
     status: "verified",
     source: `${INV} — limits and known gaps`,
     usedIn: ["/platform/achilles"],
-    note: "Signed scan results are on the work queue (banking demonstration).",
+  },
+  {
+    id: "achilles.signed-scan-results",
+    text: "Achilles signs its scan results and they join the platform record as findings",
+    status: "verified",
+    source: LOG,
+    usedIn: ["/platform/achilles", "/platform/evidence", "/trust", "/company", "/resources/how-to-red-team-ai-agents"],
   },
   {
     id: "achilles.utility-retained",
@@ -444,10 +453,26 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "minotaur.standards-map",
-    text: "a standards map of 15 standards and 86 clauses, with no badges",
+    text: "a standards map of 20 standards and 112 clauses that names the test behind each clause or what is missing, with no badges",
     status: "verified",
-    source: `${INV} — standards, reproduction and cheat testing`,
+    source: LOG,
     usedIn: ["/platform/validation", "/standards"],
+    note: "5 clauses supported, 36 partial, 71 with no test. Never say 'covers 20 standards'.",
+  },
+  {
+    id: "minotaur.families",
+    text: "twenty-six benchmark families with answers keyed in advance; ten further gates for scanning, probing and automation beside the nine release gates",
+    status: "verified",
+    source: LOG,
+    usedIn: ["/platform/validation"],
+  },
+  {
+    id: "minotaur.practice-applications",
+    text: "sealed, running practice applications (shop, help desk, bill portal, AI assistant) with a planted weakness; a repair counts when the attack is stopped in three forms and every ordinary task still runs",
+    status: "verified",
+    source: `${LOG} — Minotaur-Backend 192, 193`,
+    usedIn: ["/platform/validation"],
+    note: "Our own sample programs, never a copy of a customer's system. The internal product name stays off the site.",
   },
 
   // ── Hermes.
@@ -482,7 +507,14 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Economic Exposure`,
     usedIn: ["/platform/economic-exposure"],
-    note: "Feeds are fixtures until keys and a licence review; no calibration, back-testing, news layer, PDF report or schedule yet. Every figure on the page is a labelled synthetic example.",
+    note: "Feeds are fixtures until keys and a licence review; not calibrated or back-tested. Every figure on the page is a labelled synthetic example.",
+  },
+  {
+    id: "ee.four-questions",
+    text: "the Economics console opens with four questions answered in words before any figure; an owner sets the accepted line and a second person confirms it",
+    status: "verified",
+    source: LOG,
+    usedIn: ["/platform/economic-exposure", "/outputs", "/company"],
   },
   {
     id: "evidence.receipt-hashed",
@@ -519,7 +551,7 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — graph views; identity and signed evidence intake`,
     usedIn: ["/platform/continuous-assurance"],
-    note: "No live runtime monitoring: monitor coverage is planned and the request gateway ships monitor-only.",
+    note: "No live runtime monitoring: monitor coverage is planned. The request gateway blocks only while a record signed by two people is in force.",
   },
 
   // ── Homepage.
@@ -655,6 +687,50 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — governance gate; Mythos-Core; operator failsafe; safety rules`,
     usedIn: ["/trust", "/platform (Mythos Core)"],
     note: "Internal build records only; no external audit and no certification (no FedRAMP or CMMC).",
+  },
+  {
+    id: "trust.scan-gate-everywhere",
+    text: "retests and command-line scans ask the same gate for permission",
+    status: "verified",
+    source: `${LOG} — Dashboard 134; Athena-Engine 156`,
+    usedIn: ["/trust"],
+  },
+  {
+    id: "trust.gateway-two-people",
+    text: "the request gateway refuses traffic only while a record signed by two named people is in force; one person ends it with one press",
+    status: "verified",
+    source: `${LOG} — Athena-Backend 269`,
+    usedIn: ["/trust"],
+  },
+  {
+    id: "trust.file-intake",
+    text: "a file handed in waits in quarantine, unread, until an operator admits it",
+    status: "verified",
+    source: `${LOG} — Athena-Engine 156, 159`,
+    usedIn: ["/trust"],
+  },
+  {
+    id: "trust.own-sign-in",
+    text: "console sign-in through the customer's SAML 2.0 or OpenID Connect provider, with rights an administrator gave",
+    status: "verified",
+    source: `${LOG} — Athena-Backend 269, 277; Dashboard 160`,
+    usedIn: ["/trust"],
+    note: "Off until it is set up for a deployment.",
+  },
+  {
+    id: "platform.consoles",
+    text: "Athena, Achilles and Minotaur each have a console; a Permissions page sets what each engine may do; one page stops all three",
+    status: "verified",
+    source: `${LOG} — Dashboard 150`,
+    usedIn: ["/platform", "/trust"],
+  },
+  {
+    id: "showcase.films",
+    text: "the After Hours and Found First films, with their own wording, stills and transcripts",
+    status: "approved",
+    source: RULING_DEC,
+    usedIn: ["/showcase", "/"],
+    note: "Published as supplied. Lines stronger than the register: 'nothing may block or delay a stop' (After Hours); 'it floods the system', 'rebuilds real environments' and 'turns every new attack it finds into a test' (Found First). After Hours lists provider sign-in evidence as planned.",
   },
   {
     id: "company.no-people-published",

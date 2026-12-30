@@ -29,14 +29,14 @@ const PHASES = [
       { name: "You get in touch", body: "Share the kind of AI system and the decision you face — no secrets, no architecture details." },
       { name: "We route it", body: "Assessment, demo or partnership — to the people who can answer." },
       { name: "Scope one workflow", body: "One named workflow: environment, data and tool boundaries, legitimate tasks, and the effects that matter." },
-      { name: "Agree acceptance first", body: "Which decision the evidence should support, what counts as usable evidence and the thresholds — before results exist." },
+      { name: "Agree on acceptance first", body: "Which decision the evidence should support, what counts as usable evidence and the thresholds — before results exist." },
       { name: "Sign and authorize", body: "Agreement, statement of work and the written Authorized Scope with rules of engagement." },
       { name: "Share the evidence package", body: "Architecture and owners, deployed versions, identities, permitted actions, known failures, logs and recent changes — through the agreed channel." },
     ],
   },
   {
     name: "The assessment",
-    steps: [{ name: "Map, test, record", body: "Every scan passes one gate that checks scope, consent, authority and the testing window. Athena maps what the workflow can reach, Achilles tests what it does, and each claim and receipt is recorded with what was not measured. Operators can pause, stand down or terminate, and nothing may block a stop." }],
+    steps: [{ name: "Map, test, record", body: "Every scan passes one gate that checks scope, consent, authority and the testing window. Athena maps what the workflow can reach, Achilles tests what it does, and each claim and receipt is recorded with what was not measured. Operators can pause, stand down or terminate, and a stop goes ahead of all other work." }],
   },
   {
     name: "After the assessment",

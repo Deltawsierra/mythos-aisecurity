@@ -6,12 +6,12 @@ Mythos AI Security is an independent company. It is not affiliated with Anthropi
 
 Key facts, stated as on the site:
 
-- Products: Athena (discovery and exposure mapping), Achilles (adversarial testing of LLMs and agents), SPINE (the assurance system of record and deployment decision), Minotaur (Mythos AI Security's internal proving ground for its own tests), Hermes (vehicle and physical-AI assurance, a scaffold today) and Economic Exposure (prices a validated failure as a range, decision support only).
+- Products: Athena (discovery and exposure mapping), Achilles (adversarial testing of LLMs and agents), SPINE (the assurance system of record and deployment decision), Minotaur (Mythos AI Security's internal proving ground for its own tests), Hermes (vehicle and physical-AI assurance, in early development) and Economic Exposure (prices a validated failure as a range, decision support only).
 - Engagements are kept distinct: an assessment that tests and reports, release assurance bound to an exact deployment, and runtime enforcement on supported paths.
 - Evidence: Assurance Receipts are signed and verify offline; a signed receipt proves where a result came from, not that the conclusion is correct. Findings close only on retest. Reports say what was not measured.
 - Mapping, never certification: findings are tagged to NIST SP 800-53, OWASP Top 10 (2021), OWASP Top 10 for LLM Applications (2025) and DoD Zero Trust, with vertical packs for healthcare, financial services, federal and general AI.
 - Official LinkedIn page: https://www.linkedin.com/company/mythos-ai-security
-- Every example on the site (findings, receipts, reports) is a labelled synthetic fixture. Mythos AI Security has no published customers.
+- Every example on the site (findings, receipts, reports) is synthetic and labeled. Mythos AI Security has no published customers.
 
 ## Platform
 
@@ -23,7 +23,7 @@ Key facts, stated as on the site:
 - [Evidence & Receipts](https://www.mythosaisecurity.com/platform/evidence/): signed, offline-verifiable records
 - [Continuous Assurance](https://www.mythosaisecurity.com/platform/continuous-assurance/): retesting when systems change
 - [Economic Exposure](https://www.mythosaisecurity.com/platform/economic-exposure/): failure cost as a range with sources
-- [Hermes](https://www.mythosaisecurity.com/platform/hermes/): physical-AI assurance (scaffold)
+- [Hermes](https://www.mythosaisecurity.com/platform/hermes/): physical-AI assurance (early development)
 
 ## Guides
 
@@ -33,8 +33,9 @@ Key facts, stated as on the site:
 
 ## Buying and trust
 
+- [Showcase](https://www.mythosaisecurity.com/showcase/): two short films and stills of the real console with sample data
 - [Pricing](https://www.mythosaisecurity.com/pricing/): the three engagement offers; quoted after scoping
-- [Trust Center](https://www.mythosaisecurity.com/trust/): authorization, data handling and what is not built yet
+- [Trust Center](https://www.mythosaisecurity.com/trust/): authorization, data handling, controls in place and what is still planned
 - [Standards & Control Mapping](https://www.mythosaisecurity.com/standards/)
 - [Example report](https://www.mythosaisecurity.com/example-report/): a synthetic sample
 - [Use cases](https://www.mythosaisecurity.com/use-cases/) and [Solutions by sector](https://www.mythosaisecurity.com/solutions/)

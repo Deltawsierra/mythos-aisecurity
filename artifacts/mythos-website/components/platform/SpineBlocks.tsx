@@ -37,7 +37,7 @@ export function EvidenceLadder() {
       <ol className="mt-5 grid gap-1.5">
         {EVIDENCE_STRENGTH.map((level, i) => (
           <li key={level} className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-2 w-40 shrink-0 rounded-full bg-marble">
+            <span aria-hidden="true" className="h-2 w-20 shrink-0 sm:w-40 rounded-full bg-marble">
               <span
                 className="block h-full rounded-full"
                 style={{
@@ -48,7 +48,7 @@ export function EvidenceLadder() {
             </span>
             <span className={cn("text-sm", level === "Vendor asserted" ? "font-semibold text-fg" : "text-fg-muted")}>
               {level}
-              {level === "Vendor asserted" && <span className="ml-2 text-[10px] uppercase tracking-[0.18em] text-accent">caps at supported</span>}
+              {level === "Vendor asserted" && <span className="ml-2 inline-block text-[10px] uppercase tracking-[0.18em] text-accent">“supported” at most</span>}
             </span>
           </li>
         ))}

@@ -21,7 +21,7 @@ export function EffectLedger({ rows }: { rows: readonly LedgerRow[] }) {
     <div className="overflow-x-auto border border-rule bg-panel shadow-[0_24px_50px_-36px_rgba(22,26,28,0.5)]" data-reveal>
       <table className="w-full min-w-[46rem] text-left text-sm">
         <caption className="border-b border-rule px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
-          Effect ledger · synthetic fixture
+          Effect ledger · synthetic sample
         </caption>
         <thead>
           <tr className="border-b border-rule text-[10px] uppercase tracking-[0.2em] text-fg-muted">

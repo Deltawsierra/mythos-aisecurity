@@ -71,7 +71,7 @@ export function SensitivityGrid({
           type="button"
           onClick={() => setLevels(initial)}
           disabled={key === initial.join("-")}
-          className="justify-self-start text-sm font-semibold text-accent underline-offset-4 hover:underline disabled:opacity-40"
+          className="justify-self-start py-2 text-sm font-semibold text-accent underline-offset-4 hover:underline disabled:opacity-40"
         >
           Reset assumptions
         </button>

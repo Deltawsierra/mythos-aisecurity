@@ -251,9 +251,12 @@ export function ContactForm() {
     return () => window.removeEventListener(INTENT_EVENT, onIntent);
   }, []);
 
-  /* Move focus to the confirmation when the form is submitted. */
+  /* Move focus to the confirmation when the form is submitted, and centre it:
+     the page is suddenly much shorter, and the fixed header would cover it. */
   useEffect(() => {
-    if (status === "success") statusRef.current?.focus();
+    if (status !== "success") return;
+    statusRef.current?.focus({ preventScroll: true });
+    statusRef.current?.scrollIntoView({ block: "center", behavior: "instant" });
   }, [status]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

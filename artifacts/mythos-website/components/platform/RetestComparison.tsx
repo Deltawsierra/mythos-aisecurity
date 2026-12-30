@@ -12,7 +12,7 @@ const FILTERS = [
 ] as const;
 
 /**
- * Canary comparison and retest (Launch Guide AC07): one synthetic fixture run
+ * Canary comparison and retest (Launch Guide AC07): one synthetic sample run
  * three times. Absent on retest is reported apart from legitimate requests
  * refused and benign counterparts; the filter narrows the rows in place.
  */
@@ -37,7 +37,7 @@ export function RetestComparison() {
             {f.label}
           </button>
         ))}
-        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Synthetic fixture</span>
+        <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.22em] text-fg-muted">Synthetic sample</span>
       </div>
 
       <div className="mt-5 overflow-x-auto border border-rule bg-panel shadow-[0_24px_50px_-36px_rgba(22,26,28,0.5)]">

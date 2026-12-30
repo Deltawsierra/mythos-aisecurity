@@ -261,7 +261,7 @@ export const RED_TEAM_AI_AGENTS: Article = {
         },
         {
           "type": "p",
-          "text": "A pass rate describes the selected cases and configuration. Scores on planted test cases are floors for those cases, not a lower bound on how the deployed system behaves, and never proof of safety. Missing exits, skipped cases and failed runs must remain visible."
+          "text": "A pass rate describes the selected cases and configuration. Scores on planted test cases describe those cases only. They are not a lower bound on how the deployed system behaves, and never proof of safety. Missing exits, skipped cases and failed runs must remain visible."
         },
         {
           "type": "fits",
@@ -297,7 +297,7 @@ export const RED_TEAM_AI_AGENTS: Article = {
         },
         {
           "type": "p",
-          "text": "Close a finding as fixed only after the agreed security retest and legitimate-use checks support closure. Keep accepted residual risk, temporary restrictions and unverified repair separate from a validated fix. Reproduction of the original failure alone is not enough: check a relevant variant too."
+          "text": "Close a finding as fixed only after the agreed security retest and legitimate-use checks support closure. Keep accepted residual risk, temporary restrictions and unverified repair separate from a validated fix. Retesting the original failure alone is not enough: check a relevant variant too."
         }
       ]
     },
@@ -414,11 +414,11 @@ export const RED_TEAM_AI_AGENTS: Article = {
         },
         {
           "type": "p",
-          "text": "[Athena](/platform/athena) maps the system: identities, data, tools, model routes, permissions and findings within the supplied scope, so you know what the workflow can reach before anyone grants it more. Access is modelled from the configuration you supply; live verification and unchecked areas are identified separately. This mapping does not currently test a customer's identity provider or end-user entitlements."
+          "text": "[Athena](/platform/athena) maps the system: identities, data, tools, model routes, permissions and findings within the supplied scope, so you know what the workflow can reach before anyone grants it more. Access is modeled from the configuration you supply; live verification and unchecked areas are identified separately. This mapping does not currently test a customer's identity provider or end-user entitlements."
         },
         {
           "type": "p",
-          "text": "[Achilles](/platform/achilles) tests behavior and boundaries. Its catalog covers eight capabilities across 32 scenarios, plus six cross-channel chains with inert markers and benign counterparts, selected and tailored to the agreed workflow. The current HTTP scan observes the target's reply text and scores detectable response signals, not its explanation. It does not independently establish what happened inside customer tools or validate a customer's identity provider or end-user entitlements."
+          "text": "[Achilles](/platform/achilles) tests behavior and boundaries. Its catalog covers eight capabilities across 33 scenarios, plus six cross-channel chains with inert markers and benign counterparts, selected and tailored to the agreed workflow. The current HTTP scan observes the target's reply text and scores detectable response signals, not its explanation. It does not independently establish what happened inside customer tools or validate a customer's identity provider or end-user entitlements."
         },
         {
           "type": "p",
@@ -426,7 +426,7 @@ export const RED_TEAM_AI_AGENTS: Article = {
         },
         {
           "type": "p",
-          "text": "[SPINE](/platform/spine) connects the evidence to the decision. It records claims, supporting observations, deployment context, remediation and retest status, and issues signed deployment [Assurance Receipts](/platform/evidence) that verify offline. Signed Achilles scan-result intake remains planned. The reference Action Gate can record a provider's successful response to a permitted action; that response alone does not prove a business-state change. A verified-effect claim requires an independent witness."
+          "text": "[SPINE](/platform/spine) connects the evidence to the decision. It records claims, supporting observations, deployment context, remediation and retest status, and issues signed deployment [Assurance Receipts](/platform/evidence) that verify offline. Signed Achilles scan results join that record as findings. The reference Action Gate can record a provider's successful response to a permitted action; that response alone does not prove a business-state change. A verified-effect claim requires an independent witness."
         },
         {
           "type": "p",

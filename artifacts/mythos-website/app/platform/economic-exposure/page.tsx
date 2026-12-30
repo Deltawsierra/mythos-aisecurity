@@ -22,6 +22,7 @@ import {
   EE_GRADES,
   EE_LOOKUP,
   EE_OPTIONS,
+  EE_QUESTIONS,
   EE_RECEIPT,
   EE_SCENARIOS,
   EE_SOURCE_TYPES,
@@ -136,6 +137,19 @@ export default function EconomicExposurePage() {
       </section>
 
       {/* E05 */}
+      <section data-surface="ivory" aria-labelledby="questions-title" className="pt-24 lg:pt-28">
+        <Container>
+          <SectionIntro id="questions-title" eyebrow={c.questions.eyebrow} title={<Accent text={c.questions.title} />} lede={c.questions.lede} caps />
+          <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {EE_QUESTIONS.map((x) => (
+              <li key={x.q} className="border border-rule bg-panel p-6">
+                <h3 className="font-display text-2xl leading-tight text-fg">{x.q}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">{x.a}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
       <section data-surface="ivory" aria-labelledby="remediation-title" className="py-24 lg:py-28">
         <Container>
           <SectionIntro id="remediation-title" eyebrow={c.remediation.eyebrow} title={<Accent text={c.remediation.title} />} lede={c.remediation.lede} caps />

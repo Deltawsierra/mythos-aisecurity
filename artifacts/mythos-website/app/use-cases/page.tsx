@@ -54,7 +54,7 @@ export default function UseCasesPage() {
       <ScenicHero
         eyebrow="Use Cases"
         headline="Where AI Deployment Risk *Shows Up.*"
-        lede="Eleven scenarios, each starting from the question a buyer has to answer about one AI workflow — and ending with what the evidence can and cannot show."
+        lede="Ten workflows and one research page, each starting from the question a buyer has to answer about one AI workflow — and ending with what the evidence can and cannot show."
         breadcrumbs={[{ label: "Home", href: "/" }]}
         current="Use Cases"
         secondaryCta={{ label: "Browse the Scenarios", href: "#library-title" }}
@@ -72,7 +72,7 @@ export default function UseCasesPage() {
             id="library-title"
             eyebrow="The library"
             title={<Accent text="Ten workflows, *one honest method.*" />}
-            lede="Filter by industry, product or risk theme. Filters update the address, so a view can be shared."
+            lede="Filter by industry, product or risk theme. Copy the link to share a filtered view."
             caps
           />
           <p className="mt-6 flex items-start gap-2.5 border-l-2 border-state-stale bg-panel px-4 py-3 text-sm leading-relaxed text-fg">

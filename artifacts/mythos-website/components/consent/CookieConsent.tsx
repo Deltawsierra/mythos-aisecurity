@@ -120,12 +120,16 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (!showSettings) return;
+    const opener = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setShowSettings(false);
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
   }, [showSettings]);
 
   if (!mounted) return null;

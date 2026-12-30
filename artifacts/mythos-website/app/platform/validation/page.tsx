@@ -24,6 +24,7 @@ import {
   MINOTAUR_CRITERIA,
   MINOTAUR_FAILURE_MODES,
   MINOTAUR_GATE,
+  MINOTAUR_PRACTICE,
   MINOTAUR_RUNS,
   MINOTAUR_TRAIL,
   MINOTAUR_TWINS,
@@ -134,6 +135,21 @@ export default function ValidationPage() {
             <SafeTwinCards cases={MINOTAUR_TWINS} />
           </div>
           <p className="mt-4 text-sm text-fg-muted">Illustrative cases. Inputs are described, never reproduced — corpora and answer keys stay internal.</p>
+        </Container>
+      </section>
+
+      {/* Practice applications */}
+      <section data-surface="parchment" aria-labelledby="practice-title" className="pb-24">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1fr]">
+          <SectionIntro id="practice-title" eyebrow={c.practice.eyebrow} title={<Accent text={c.practice.title} />} lede={c.practice.lede} caps />
+          <ul className="grid content-center gap-3" data-reveal-group>
+            {MINOTAUR_PRACTICE.map((x) => (
+              <li key={x.name} className="border border-rule bg-panel px-6 py-5">
+                <h3 className="font-display text-2xl text-fg">{x.name}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-fg-muted">{x.body}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

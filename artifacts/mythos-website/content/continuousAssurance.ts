@@ -6,8 +6,8 @@
  * of-N; AI-BOM drift and workflow-contract changes invalidate bound claims;
  * the coverage manifest records what was not measured. Planned: runtime
  * monitor coverage, inline retest verdicts in the dashboard record, a
- * durable-change gate. Not built: live monitoring — the request gateway ships
- * monitor-only. All examples are synthetic.
+ * durable-change gate. Not built: live monitoring. The request gateway blocks only
+ * while a record signed by two people is in force. All examples are synthetic.
  */
 import type { ChangeEvent, TrackedClaim } from "@/components/platform/ChangeTraversal";
 import type { TimelineEvent } from "@/components/platform/EvidenceTimeline";
@@ -42,9 +42,9 @@ export const CA_COPY = {
     inDevelopment: {
       label: "Planned",
       items: [
-        "Runtime monitor coverage, disclosing what a monitor never saw",
-        "Retest verdicts carried inline into the dashboard record",
-        "A durable-change gate for memory, configuration and installs",
+        "Runtime monitor coverage, including what a monitor did not see",
+        "Retest verdicts shown in the dashboard record",
+        "A gate on lasting changes to memory, configuration and installs",
         "A customer-run collector for sign-in and delegation records",
       ],
     },

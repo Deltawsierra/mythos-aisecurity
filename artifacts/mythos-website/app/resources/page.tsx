@@ -38,7 +38,7 @@ const SHELVES: { name: string; lede: string; items: { title: string; body: strin
   },
   {
     name: "Proof you can inspect",
-    lede: "Synthetic fixtures, clearly labelled.",
+    lede: "Synthetic samples, clearly labeled.",
     items: [
       { title: "Example Report", body: "A complete synthetic report for a fictional organization, section by section.", href: "/example-report", tag: "Synthetic" },
       { title: "Evidence & Receipts", body: "Inspect a synthetic receipt and the evidence behind a claim.", href: "/platform/evidence", tag: "Synthetic" },
@@ -88,7 +88,7 @@ export default function ResourcesPage() {
         <Container>
           <p className="flex items-start gap-2.5 border-l-2 border-state-stale bg-panel px-4 py-3 text-sm leading-relaxed text-fg">
             <FlaskConical size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-state-stale-ink" />
-            New to AI risk? Start with the plain-English guide below. More guides, reports and events will appear as they are written and reviewed; this library lists only pages that exist.
+            New to AI risk? Start with the plain-English guide below. More guides, reports and events will follow.
           </p>
           <div className="mt-14 grid gap-20">
             {SHELVES.map((shelf, s) => (

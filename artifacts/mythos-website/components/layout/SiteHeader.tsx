@@ -13,7 +13,6 @@ import { CTA, SITE_FULL_NAME, SITE_NAME } from "@/lib/constants";
 import { track } from "@/lib/analytics";
 import { announceIntent } from "@/lib/intent";
 import { cn } from "@/lib/utils";
-import { gsap, useGSAP } from "@/lib/gsap";
 
 function matchesPath(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
@@ -86,26 +85,12 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [openGroups, setOpenGroups] = useState<string[]>([]);
   const pathname = usePathname();
-  const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
   const menu = useMenuState();
   const activeLabel = activeNodeLabel(pathname);
-
-  useGSAP(
-    () => {
-      const el = navRef.current;
-      if (!el) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(el, { autoAlpha: 0, y: -12, duration: 0.7, ease: "power3.out", clearProps: "transform" });
-      });
-      return () => mm.revert();
-    },
-    { scope: navRef },
-  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -195,7 +180,7 @@ export function SiteHeader() {
           aria-hidden="true"
         />
         <Container>
-          <nav ref={navRef} className="relative flex h-16 items-center justify-between gap-6 lg:h-20" aria-label="Main navigation">
+          <nav className="nav-enter relative flex h-16 items-center justify-between gap-6 lg:h-20" aria-label="Main navigation">
             <Link href="/" className="group flex items-center gap-2.5" aria-label={`${SITE_FULL_NAME} — home`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -419,6 +404,7 @@ export function SiteHeader() {
                 arrow
                 className="w-full"
                 onClick={() => {
+                  setMobileOpen(false);
                   track("cta_request_demo", { location: "mobile_nav" });
                   announceIntent("demo");
                 }}
@@ -430,7 +416,11 @@ export function SiteHeader() {
                 variant="secondary"
                 size="md"
                 className="w-full"
-                onClick={() => track("cta_request_assessment", { location: "mobile_nav" })}
+                onClick={() => {
+                  setMobileOpen(false);
+                  track("cta_request_assessment", { location: "mobile_nav" });
+                  announceIntent("assessment");
+                }}
               >
                 {CTA.PRIMARY}
               </Button>

@@ -209,7 +209,7 @@ export default function PricingPage() {
           </ul>
         </Container>
         <Container className="mt-20">
-          <SectionIntro id="proof-title" eyebrow="Before you buy" title={<Accent text="Inspect *what you would get.*" />} lede="Every example is a labelled synthetic fixture." caps />
+          <SectionIntro id="proof-title" eyebrow="Before you buy" title={<Accent text="Inspect *what you would get.*" />} lede="Every example is synthetic and labeled." caps />
           <NextLinks items={PROOF} />
         </Container>
       </section>

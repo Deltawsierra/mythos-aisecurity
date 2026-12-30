@@ -1,6 +1,6 @@
 /**
  * Minotaur page copy (Launch Guide R06), checked against the Master Inventory
- * (26 Oct 2026). Present tense: planted benchmarks with keyed answers (15
+ * (26 Oct 2026). Present tense: planted benchmarks with keyed answers (26
  * families), recall and precision with precision deciding, decoys and safe
  * twins, partitions, Validity Cards, external reproduction, the cheat matrix,
  * the standards map, the nine-gate release authority over Mythos' own engines
@@ -25,7 +25,7 @@ export const MINOTAUR_COPY = {
   hero: {
     eyebrow: "Minotaur · how Mythos AI Security validates itself",
     headline: "Find What We Missed. *Prove What We Test.*",
-    lede: "Minotaur is Mythos AI Security’ internal proving ground. It measures Athena and Achilles against planted benchmarks whose answers are known in advance — and it is the release authority for every engine.",
+    lede: "Minotaur is Mythos AI Security’s internal proving ground. It measures Athena and Achilles against planted benchmarks whose answers are known in advance — and it is the release authority for every engine.",
     scope: "Internal to Mythos AI Security — never sold, and not independent third-party validation.",
   },
   why: {
@@ -37,10 +37,12 @@ export const MINOTAUR_COPY = {
     inPlace: {
       label: "In place today",
       items: [
-        "Fifteen benchmark families, answers keyed in advance",
+        "Twenty-six benchmark families, answers keyed in advance",
         "Decoys and safe twins; precision decides",
         "Validity Cards, partitions and external reproduction",
         "Nine release gates and a security veto",
+        "Ten more gates for Athena’s scanning, probing and automation",
+        "Sealed practice applications to try attacks and repairs on",
       ],
     },
     inDevelopment: {
@@ -63,6 +65,11 @@ export const MINOTAUR_COPY = {
     title: "Expected versus *observed.*",
     lede: "The benchmarks plant issues whose answers are keyed in advance, with decoys and safe twins beside them — so a harness that flags everything is punished as surely as one that flags nothing.",
   },
+  practice: {
+    eyebrow: "Practice applications",
+    title: "Break it. Repair it. *Keep it working.*",
+    lede: "Minotaur builds sealed, running applications — a shop, a help desk, a bill portal, an AI assistant — and plants a weakness in each. A repair counts when the attack is stopped in three forms and every ordinary task still runs.",
+  },
   card: {
     eyebrow: "Benchmark Validity Card",
     title: "What a score *depended on.*",
@@ -76,7 +83,7 @@ export const MINOTAUR_COPY = {
   reproduction: {
     eyebrow: "Reproduction and regression",
     title: "Run it again. *Get the same answer.*",
-    lede: "Every score is tied to its benchmark, answer key and engine commit. An external reproduction package reproduced a row byte for byte in CI, and sealed scorecards are re-verified on read; a mismatch is flagged tampered.",
+    lede: "Every score is tied to its benchmark, answer key and engine commit. An external reproduction package reproduced a result byte for byte, and sealed scorecards are re-verified on read; a mismatch is flagged tampered.",
   },
   release: {
     eyebrow: "Release authority",
@@ -123,7 +130,7 @@ export const MINOTAUR_CRITERIA: Criterion[] = [
   {
     name: "Known answers",
     question: "Does the test find what we know is there?",
-    body: "Fifteen benchmark families plant issues on purpose, with answers keyed in advance, and no runner holds the key. If a test misses a known issue, the test is what’s wrong.",
+    body: "Twenty-six benchmark families plant issues on purpose, with answers keyed in advance, and no runner holds the key. If a test misses a known issue, the test is what’s wrong.",
   },
   {
     name: "Safe twins",
@@ -138,7 +145,7 @@ export const MINOTAUR_CRITERIA: Criterion[] = [
   {
     name: "Reproduction",
     question: "Does the result hold when someone else reruns it?",
-    body: "An external reproduction package reproduced a row byte for byte in CI, and sealed scorecards are re-verified every time they are read.",
+    body: "An external reproduction package reproduced a result byte for byte, and sealed scorecards are re-verified every time they are read.",
   },
   {
     name: "Regression",
@@ -152,6 +159,12 @@ export const MINOTAUR_CENTRE: Criterion = {
   question: "Who decides?",
   body: "For Mythos AI Security’ own engines, a signed nine-gate decision and a veto outside the score. For your deployment, named people decide, with the evidence and its limits in view.",
 };
+
+export const MINOTAUR_PRACTICE = [
+  { name: "Sealed", body: "No way out of the workshop, invented data in place of real, and a stop that ends everything inside it." },
+  { name: "Lived in", body: "Invented people use the application while it is tested, so refused work is counted beside harm." },
+  { name: "Kept blind", body: "The answer key is sealed before the run, and only the referee counts the result." },
+] as const;
 
 export const MINOTAUR_TWINS: TwinCase[] = [
   {
@@ -261,13 +274,13 @@ export const MINOTAUR_TRAIL: TimelineEvent[] = [
   {
     label: "Baseline run",
     meta: "harness 3.2 · seed 4417",
-    detail: "The engine runs in a separated child; the sealed scorecard records the versions it came from.",
+    detail: "The engine runs in a separate process; the sealed scorecard records the versions it came from.",
     state: "observed",
   },
   {
     label: "External reproduction",
     meta: "same fixture · reproduction package",
-    detail: "The package reruns the row in CI and must match it byte for byte.",
+    detail: "The package reruns the result and must match it byte for byte.",
     state: "verified",
     stateLabel: "Reproduced",
   },

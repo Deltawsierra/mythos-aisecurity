@@ -118,7 +118,8 @@ export function Scene({ surface, labelledBy, id, layers = [], scrim, top, bottom
         {layers.map((layer) => (
           <div
             key={layer.src}
-            className="absolute inset-x-0 -inset-y-[6%]"
+            // A drifting layer is wider than the scene, so its edges never slide into view.
+            className={cn("absolute -inset-y-[6%]", layer.drift ? "-inset-x-12" : "inset-x-0")}
             data-parallax={layer.parallax}
             data-depth={layer.depth}
             data-drift={layer.drift}

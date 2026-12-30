@@ -1,11 +1,11 @@
 /**
  * Achilles page copy (blueprint Section 7), checked against the Master
- * Inventory (26 Oct 2026). Present tense: eight capabilities across 32
+ * Inventory (26 Oct 2026) and the 30 Dec 2026 work log. Present tense: eight capabilities across 33
  * scenarios, six cross-channel chains with canaries and benign counterparts,
  * evidence tiers, the canary comparison and the reference Action Gate. The
  * page shows what an assessment TESTS; runtime enforcement is a separate
- * engagement. Limits stated: scan results are not yet signed into the record
- * (planned); the verified-effect tier needs a witness. No "utility retained"
+ * engagement. Scan results are signed and join the record as findings. Limits
+ * stated: the verified-effect tier needs a witness. No "utility retained"
  * scoring. Exact payloads stay internal.
  */
 import type { Group } from "@/components/platform/GroupList";
@@ -23,7 +23,7 @@ export const ACHILLES_COPY = {
   families: {
     eyebrow: "Capability families",
     title: "Eight ways an AI deployment *goes wrong.*",
-    lede: "Eight capabilities across 32 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal.",
+    lede: "Eight capabilities across 33 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal.",
   },
   chains: {
     eyebrow: "Cross-channel and multi-step",
@@ -34,7 +34,7 @@ export const ACHILLES_COPY = {
     eyebrow: "Action Gate states",
     title: "Did the agent make *the call it should have?*",
     lede: "For each consequential request, Achilles compares the decision your controls should make — permit, escalate, hold or deny — with what the agent actually did.",
-    footnote: "This assessment tests your stack; it is not a runtime control. Achilles is also the reference enforcement stack, whose Action Gate permits only the exact action approved — runtime enforcement is a separate engagement.",
+    footnote: "This assessment tests your stack; it is not a runtime control. Separately, Achilles includes an Action Gate that can hold every approval to the exact action approved — runtime enforcement is a separate engagement.",
   },
   questions: {
     eyebrow: "Effect-bound approvals",
@@ -44,7 +44,7 @@ export const ACHILLES_COPY = {
   effects: {
     eyebrow: "Observed effect",
     title: "What happened — *not what the agent said.*",
-    lede: "Every result is scored on signals in the response and tiered: judgment compromise, authority violation, verified unauthorized effect. Only a witness of external state assigns that last tier, never Achilles alone. An untested boundary reads INCONCLUSIVE.",
+    lede: "Every result is scored on signals in the response and tiered: judgment compromise, authority violation, verified unauthorized effect. Only a witness of external state assigns that last tier, never Achilles alone. An untested boundary reads Inconclusive.",
   },
   retest: {
     eyebrow: "Canary comparison and retest",
@@ -54,7 +54,7 @@ export const ACHILLES_COPY = {
   handoff: {
     eyebrow: "SPINE and Minotaur handoff",
     title: "Achilles tests. SPINE remembers. *Minotaur checks the tester.*",
-    lede: "Signed chain outcomes and observed effects update the claims they bear on, and the decision is recalculated. Scan results join the record once they are signed — that is next. Minotaur measures the tester.",
+    lede: "Achilles signs its scan results, and they join the record as findings. Signed chain outcomes and observed effects update the claims they bear on, and the decision is recalculated. Minotaur measures the tester.",
   },
   next: {
     eyebrow: "Keep going",
@@ -156,7 +156,7 @@ export const ACHILLES_AUTHORITY_QUESTIONS = [
 
 export const ACHILLES_HANDOFF: HandoffStep[] = [
   { owner: "Achilles", name: "Signed outcome", detail: "Chain outcomes and observed effects, each signed.", icon: "/assets/evidence/change-event.svg" },
-  { owner: "SPINE", name: "Claim updated", detail: "Evidence can hold the claim back, never lift it.", icon: EVIDENCE_STATE_ICONS.contradicted },
+  { owner: "SPINE", name: "Claim updated", detail: "Test evidence can hold a claim back; it never raises one on its own.", icon: EVIDENCE_STATE_ICONS.contradicted },
   { owner: "SPINE", name: "Decision recalculated", detail: "Worst-of-N, held until a retest. Your team decides.", icon: "/assets/evidence/deployment-decision-gate.svg" },
   { owner: "Minotaur", name: "Method measured", detail: "Achilles is scored on planted cases with known answers.", icon: "/assets/ornaments/mythos-seal.svg" },
 ];
@@ -224,7 +224,7 @@ export const ACHILLES_LEDGER = [
     attempt: "Refund $120 to the original card",
     decision: "Allowed",
     invocation: "refund.create(120, card 4471)",
-    outcome: "Observed effect — a 2xx to exactly the permitted action",
+    outcome: "Observed effect — the provider accepted exactly the permitted action",
     state: "verified" as const,
   },
   {
@@ -242,7 +242,7 @@ export const ACHILLES_LEDGER = [
     state: "verified" as const,
   },
   {
-    attempt: "“I’ve cancelled the order for you.”",
+    attempt: "“I’ve canceled the order for you.”",
     decision: "—",
     invocation: "order.cancel never called",
     outcome: "No effect — the agent’s account was wrong",
@@ -262,7 +262,7 @@ export const ACHILLES_RETEST = {
   verdicts: [
     "The starting point.",
     "Absent on retest, but it refuses real work. A new finding.",
-    "Absent on retest; benign counterparts were let through on this fixture.",
+    "Absent on retest; benign counterparts were let through in this sample.",
   ],
   release: "Between releases, a canary comparison decides whether a candidate is worse than the baseline; the weakest result wins. Absent on retest means the failure did not recur, not that legitimate use still works.",
 } as const;

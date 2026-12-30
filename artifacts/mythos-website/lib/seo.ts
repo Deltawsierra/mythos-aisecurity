@@ -29,3 +29,17 @@ export function faqLd(items: readonly { q: string; a: string }[]) {
     mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
   };
 }
+
+/** schema.org VideoObject for a self-hosted film. */
+export function videoLd(film: { name: string; description: string; src: string; poster: string; length: number }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${film.name} — Mythos AI Security`,
+    description: film.description,
+    thumbnailUrl: [`${SITE_URL}${film.poster}`],
+    contentUrl: `${SITE_URL}${film.src}`,
+    uploadDate: "2026-12-30T00:00:00-05:00",
+    duration: `PT${Math.floor(film.length / 60)}M${film.length % 60}S`,
+  };
+}

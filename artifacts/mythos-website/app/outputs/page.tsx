@@ -22,16 +22,16 @@ export const metadata: Metadata = {
 
 type Status = "Built" | "Partly built" | "Planned";
 
-/* Launch Guide §14 output table, statuses per the Master Inventory (26 Oct 2026). */
+/* Launch Guide §14 output table, statuses per the Master Inventory (26 Oct 2026) and the 30 Dec 2026 work log. */
 const OUTPUTS: { name: string; what: string; today: string; status: Status }[] = [
   { name: "Scope & Authorization Record", what: "What the review may touch and what was excluded.", today: "One gate checks target bounds, consent, authority and the testing window before any scan launches.", status: "Built" },
   { name: "AI System & Authority Map", what: "Which identities, models, tools, routes and data connect.", today: "Capability map, effective access and a route map of declared against inferred edges; authority chains hop by hop.", status: "Built" },
   { name: "Observed Finding", what: "What was tested and observed, how strong the evidence is, and what was not measured.", today: "Each finding decided by a differential against a benign control: no baseline, no finding.", status: "Built" },
   { name: "Assurance Receipt", what: "Links a claim to its evidence, version and time.", today: "DSSE-signed with the issue time inside the signature; verifies offline, every version readable.", status: "Built" },
   { name: "Remediation Plan", what: "What to fix, who owns it and how it will be checked.", today: "A repair contract names the prohibited effect and what a fix must preserve; findings dispatch to Jira, GitHub, ServiceNow and Splunk.", status: "Built" },
-  { name: "Retest Record", what: "Whether the original failure is absent after a change.", today: "Verdicts read closed, still open or inconclusive; a cached pass is not a retest. Inline verdicts in the dashboard are planned.", status: "Partly built" },
+  { name: "Retest Record", what: "Whether the original failure is absent after a change.", today: "Verdicts read closed, still open or inconclusive; a cached pass is not a retest. A planned repair is done only when the attack is stopped and ordinary work still runs.", status: "Built" },
   { name: "Deployment Decision Support", what: "What the evidence supports, under which restrictions, and what was not measured.", today: "Six states plus Paused, worst-of-N; never defaults to Ready. Evidence for a human decision, not the decision.", status: "Built" },
-  { name: "Economic Exposure Scenario", what: "What an observed effect could mean financially, under stated assumptions.", today: "P10/P50/P90 with a signed receipt. Feeds are fixtures until licensed; no calibration yet. Examples here are synthetic.", status: "Partly built" },
+  { name: "Economic Exposure Scenario", what: "What an observed effect could mean financially, under stated assumptions.", today: "P10/P50/P90 with a signed receipt, and four questions answered in words before any figure. Examples here are synthetic.", status: "Built" },
   { name: "Executive & Audit Export", what: "A readable summary backed by inspectable proof.", today: "Signed receipts download and verify offline; a compliance map shows evidence of gaps, never a certificate.", status: "Partly built" },
 ];
 
@@ -56,7 +56,7 @@ export default function OutputsPage() {
       <ScenicHero
         eyebrow="What Mythos AI Security Produces"
         headline="From Finding to Evidence *to Decision.*"
-        lede="Every deliverable an AI assessment produces, what each one is for, and how far along it is today."
+        lede="The deliverables an engagement can produce, what each one is for, and how far along it is today."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Resources", href: "/resources" },
@@ -69,7 +69,7 @@ export default function OutputsPage() {
 
       <section data-surface="ivory" aria-labelledby="outputs-title" className="pb-24 pt-10">
         <Container>
-          <SectionIntro id="outputs-title" eyebrow="Nine outputs" title={<Accent text="What you would *receive.*" />} lede="Labelled built, partly built or planned — the same honesty the outputs themselves follow." caps />
+          <SectionIntro id="outputs-title" eyebrow="Nine outputs" title={<Accent text="What you would *receive.*" />} lede="Each one is labeled with how far along it is." caps />
           <ol className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
             {OUTPUTS.map((o, i) => (
               <li key={o.name} className="flex flex-col border border-rule bg-panel p-6">

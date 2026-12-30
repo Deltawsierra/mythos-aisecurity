@@ -155,7 +155,7 @@ export const PRIMARY_NAV: NavNode[] = [
   },
   {
     label: "Resources",
-    match: ["/resources", "/ai-risk-explained", "/use-cases", "/outputs", "/example-report", "/standards", "/glossary", "/engagement", "/trust", "/pricing"],
+    match: ["/showcase", "/resources", "/ai-risk-explained", "/use-cases", "/outputs", "/example-report", "/standards", "/glossary", "/engagement", "/trust", "/pricing"],
     columns: [
       {
         heading: "Proof",
@@ -163,7 +163,12 @@ export const PRIMARY_NAV: NavNode[] = [
           {
             label: "All Resources",
             href: "/resources",
-            description: "The knowledge archive — only pages that exist.",
+            description: "Guides, reference pages and sample evidence.",
+          },
+          {
+            label: "Showcase",
+            href: "/showcase",
+            description: "Two short films and the real console at work.",
           },
           {
             label: "Example Assurance Report",
@@ -281,6 +286,7 @@ export const FOOTER_NAV: FooterGroup[] = [
     label: "Resources",
     items: [
       { label: "All Resources", href: "/resources" },
+      { label: "Showcase", href: "/showcase" },
       { label: "AI Risk in Plain English", href: "/ai-risk-explained" },
       { label: "Red-Teaming AI Agents", href: "/resources/how-to-red-team-ai-agents" },
       { label: "Use Cases", href: "/use-cases" },

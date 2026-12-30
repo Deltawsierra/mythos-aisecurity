@@ -47,7 +47,7 @@ export const FRONTIER_CYBER_CAPABILITIES: Article = {
         },
         {
           type: "p",
-          text: "Access has widened since. Anthropic [extended Glasswing](https://www.anthropic.com/news/expanding-project-glasswing) to about 150 more organizations in June, and in October folded it into a tiered [Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) that gives vetted security teams access to Claude Mythos 5.1. Its generally available models ship with conservative cyber safeguards. In June, Anthropic also said it expects many other AI companies to have Mythos-class models within 6 to 12 months, possibly released without safeguards against misuse.",
+          text: "Access has widened since. Anthropic [extended Glasswing](https://www.anthropic.com/news/expanding-project-glasswing) to about 150 more organizations in June, and in October folded it into a tiered [Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program) that gives vetted security teams access to Claude Mythos 5.1. Anthropic's generally available models ship with conservative cyber safeguards. In June, Anthropic also said it expects many other AI companies to have Mythos-class models within 6 to 12 months, possibly released without safeguards against misuse.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ export const FRONTIER_CYBER_CAPABILITIES: Article = {
         },
         {
           type: "p",
-          text: "AISI's advice to organizations was the basics, done well: prompt security updates, strong access controls, secure configuration and complete logging. None of that is new. What changed is how quickly a gap in it can be found.",
+          text: "AISI's advice to organizations was the basics, done well: prompt security updates, strong access controls, secure configuration and complete logging. None of that is new. What changed is how quickly a gap can be found.",
         },
       ],
     },

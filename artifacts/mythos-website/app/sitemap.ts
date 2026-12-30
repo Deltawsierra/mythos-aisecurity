@@ -8,10 +8,11 @@ import { releaseBlockers } from "@/content/release";
 const BASE_URL = "https://www.mythosaisecurity.com";
 
 // Public, indexable routes only. API routes live in the separate api-server
-// artifact and are intentionally excluded; /demo now forwards to /contact.
+// artifact and are intentionally excluded; /demo forwards to /contact.
 const STATIC_ROUTES = [
   "/",
   "/platform",
+  "/showcase",
   "/solutions",
   "/use-cases",
   "/resources",

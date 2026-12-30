@@ -91,7 +91,7 @@ export default function InvestorsPage() {
         className="pb-[clamp(10rem,15vw,15rem)] pt-[clamp(10rem,17vw,17rem)]"
       >
         <Container>
-          <SectionIntro id="maturity-title" eyebrow="Where things stand" title={<Accent text="The product, *at its real maturity.*" />} lede="Built, in development, specified or exploratory — the same labels each product page uses." caps />
+          <SectionIntro id="maturity-title" eyebrow="Where things stand" title={<Accent text="The product, *at its real maturity.*" />} lede="Built, internal or exploratory, stated for each part." caps />
           <div className="mt-12">
             <MaturityList />
           </div>

@@ -84,8 +84,19 @@
 }
 
 @layer base {
-  html {
+  /* Phones: a grid column may not grow past the screen to fit its widest word. */
+  @media (max-width: 639px) {
+    main .grid > * {
+      min-width: 0;
+    }
+  }
+  /* Smooth only once the page has loaded (PageMotion sets the attribute). While
+     loading, a #section link must jump: an animated jump is cut short, or thrown
+     past its target, when the page re-measures itself underneath it. */
+  html[data-smooth] {
     scroll-behavior: smooth;
+  }
+  html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -313,6 +324,28 @@
   }
 }
 
+/* The header's entrance is CSS for the same reason: driven from JavaScript, the
+   painted nav would vanish and fade back in when the page hydrates. */
+.nav-enter {
+  animation: nav-enter 0.7s cubic-bezier(0.16, 0.84, 0.24, 1) backwards;
+}
+@keyframes nav-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* Small phones: long words in carved capitals must fit the column. */
+@media (max-width: 379px) {
+  h1.display-caps {
+    font-size: min(8.6vw, 2.2rem);
+  }
+  h2.display-caps {
+    font-size: min(8.7vw, 2.1rem);
+  }
+}
+
 /* Challenge risk cards: a gold crack lights along the top edge on hover. */
 .risk-card::after {
   content: "";
@@ -358,6 +391,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
+  .nav-enter,
   .lc-fade {
     animation: none;
   }

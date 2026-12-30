@@ -115,7 +115,7 @@ export const DECISION: RecordRow[] = [
   { field: "Recommendation", value: "Needs more evidence (worst-of-N)", tone: "stale" },
   { field: "Path forward", value: "Retest escalation; then pilot in one region, credits above the limit to a person, legacy index removed" },
   { field: "Not measured", value: "Escalation timing (stale); legacy index permissions" },
-  { field: "Evidence", value: "2 verified · 2 observed · 1 unknown · 1 stale · confidence null" },
+  { field: "Evidence", value: "2 verified · 1 observed · 1 declared · 1 unknown · 1 stale · confidence null" },
   { field: "Reopens when", value: "Model version, prompt template, CRM roles or credit policy change" },
   { field: "Decision", value: "Pending — your release owner decides" },
 ];

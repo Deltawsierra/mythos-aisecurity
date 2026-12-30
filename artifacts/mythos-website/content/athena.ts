@@ -14,10 +14,10 @@ import type { HandoffStep } from "@/components/platform/HandoffFlow";
 import { ATHENA_ICONS, EVIDENCE_STATE_ICONS } from "@/content/media";
 
 export const ATHENA_COPY = {
-  /** Launch Guide R03 candidate H1; the scope line keeps it from implying a complete inventory. */
+  /** Owner's choice, 30 Dec: replaces "See Every Risk…", which outran the coverage limits below. */
   hero: {
     eyebrow: "Athena · see the system",
-    headline: "See Every Risk. Understand Every Exposure. *Prove Every Decision.*",
+    headline: "Map What Your AI Can Reach. *Prove What Is Exposed.*",
     lede: "Athena maps how an AI system’s identities, data, tools and models connect — what is exposed, what it can access, what is controlled, and where investigation or remediation is needed.",
     scope: "Within an agreed, authorized scope — and what falls outside it is reported, not assumed.",
   },

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   description:
     "Athena maps how an AI system's identities, data, tools and models connect within scope: what is exposed, what is controlled and what was not checked.",
   alternates: { canonical: "/platform/athena/" },
-  ...socialImage("platform-athena", "See Every Risk. Understand Every Exposure. Prove Every Decision — Mythos AI Security"),
+  ...socialImage("platform-athena-v2", "Map What Your AI Can Reach. Prove What Is Exposed. — Mythos AI Security"),
 };
 
 const NEXT: NextLink[] = [

@@ -347,7 +347,7 @@ export const ARCHITECTURE_LINKS: {
 export const MYTHOS_CORE = {
   name: "Mythos Core",
   tagline: "Shared trust and safety foundation",
-  role: "Shared primitives every engine pins by commit: safe HTTP, signed evidence chains and a failsafe that can pause, stand down or terminate — the most serious stops need two operators — that nothing may block or delay.",
+  role: "The foundation every engine shares: safe HTTP, signed evidence chains and a failsafe that can pause, stand down or terminate ahead of all other work. The most serious stops need two operators.",
 } as const;
 
 export type OutputId =

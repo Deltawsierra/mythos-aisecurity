@@ -109,7 +109,7 @@ function Block({ block }: { block: ArticleBlock }) {
 /** Table of contents (sticky beside the text on desktop) and the article sections. */
 export function ArticleBody({ sections }: { sections: ArticleSection[] }) {
   return (
-    <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,44rem)] lg:gap-16">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[15rem_minmax(0,44rem)] lg:gap-16">
       <nav aria-label="In this guide" className="lg:sticky lg:top-28 lg:self-start">
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">In this guide</p>
         <ol className="mt-4 grid gap-2.5 border-l border-rule pl-4 text-[14px] leading-snug">
@@ -124,8 +124,8 @@ export function ArticleBody({ sections }: { sections: ArticleSection[] }) {
       </nav>
       <div>
         {sections.map((s) => (
-          <section key={s.id} aria-labelledby={s.id} className="mt-16 scroll-mt-28 first:mt-0">
-            <h2 id={s.id} className="mb-6 font-display text-[2rem] leading-[1.15] text-fg sm:text-[2.35rem]">
+          <section key={s.id} aria-labelledby={s.id} className="mt-16 first:mt-0">
+            <h2 id={s.id} className="mb-6 scroll-mt-28 font-display text-[2rem] leading-[1.15] text-fg sm:text-[2.35rem]">
               {s.heading}
             </h2>
             {s.blocks.map((b, i) => (
