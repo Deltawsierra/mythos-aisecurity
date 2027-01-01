@@ -23,7 +23,7 @@ export const ACHILLES_COPY = {
   families: {
     eyebrow: "Capability families",
     title: "Eight ways an AI deployment *goes wrong.*",
-    lede: "Eight capabilities across 34 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal. Achilles also has connectors for assistants on Google Gemini, Amazon Bedrock, Microsoft Copilot Studio, Salesforce Agentforce and Snowflake Cortex, built from the published documentation and not yet tried against the real services.",
+    lede: "Eight capabilities across 34 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal.",
   },
   chains: {
     eyebrow: "Cross-channel and multi-step",

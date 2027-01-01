@@ -1134,17 +1134,6 @@ export const CLAIMS: Claim[] = [
     ],
   },
   {
-    id: "achilles.platform-connectors",
-    text: "connectors for assistants on Google Gemini, Amazon Bedrock, Microsoft Copilot Studio, Salesforce Agentforce and Snowflake Cortex, built from the published documentation",
-    status: "verified",
-    source: CODE,
-    usedIn: ["/platform/achilles"],
-    note: "Not yet tried against the real services. The page says both halves in one sentence, always.",
-    sentences: [
-      "Achilles also has connectors for assistants on Google Gemini, Amazon Bedrock, Microsoft Copilot Studio, Salesforce Agentforce and Snowflake Cortex, built from the published documentation and not yet tried against the real services.",
-    ],
-  },
-  {
     id: "platform.consoles",
     text: "Athena, Achilles and Minotaur each have a console; a Permissions page sets what each engine may do; one page stops all three",
     status: "verified",
