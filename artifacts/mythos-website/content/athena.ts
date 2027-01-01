@@ -1,6 +1,6 @@
 /**
  * Athena page copy (blueprint Section 7), checked against the 26 Oct Mythos
- * Master Inventory: 27 scanners (19 defender-style, 8 attacker-style), every
+ * Master Inventory: 28 scanners (19 defender-style, 9 attacker-style), every
  * finding decided by a differential against a benign control, retest verdicts
  * closed / still open / inconclusive. Check groups list only scanner classes the
  * inventory names; the named detection gaps are stated where coverage is
@@ -24,12 +24,12 @@ export const ATHENA_COPY = {
   map: {
     eyebrow: "Exposure and route graph",
     title: "Start with what is *actually there.*",
-    lede: "AI rarely runs alone. Athena discovers the endpoints and services around it, and SPINE's route map sets declared routes against inferred ones — including the ones nobody declared. Filter the map by what you care about; the same map is listed as a table below.",
+    lede: "AI rarely runs alone. Athena discovers the endpoints and services around it, and SPINE's route map sets declared routes against inferred ones, so an undeclared route the checks find shows up. Filter the map by what you care about; the same map is listed as a table below.",
   },
   checks: {
     eyebrow: "Discovery capability families",
     title: "Checks grouped by *the question they answer.*",
-    lede: "27 scanners — 19 defender-style, 8 attacker-style — across web, API and AI-facing endpoints. Every finding is decided against a benign control: no baseline, no finding.",
+    lede: "28 scanners — 19 defender-style, 9 attacker-style — across web, API and AI-facing endpoints. Every finding is decided against a benign control: no baseline, no finding.",
   },
   proof: {
     eyebrow: "Differential evidence and replay",

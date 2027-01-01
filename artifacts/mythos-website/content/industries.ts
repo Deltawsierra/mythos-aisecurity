@@ -520,7 +520,7 @@ export const INDUSTRIES: IndustryContent[] = [
       items: [
         { product: "Athena", does: "Maps what the delivered system can reach, including connectors and model routes.", output: "Hand-off access map" },
         { product: "Achilles", does: "Tests permissions and behavior before hand-off, against the agreed scope.", output: "Release findings and retests" },
-        { product: "SPINE", does: "Never rates a vendor’s own claim above “supported,” and keeps the evidence current after delivery.", output: "Signed receipts and change records" },
+        { product: "SPINE", does: "Never rates a vendor’s own claim above “supported,” and marks what a change after delivery has made old.", output: "Signed receipts and change records" },
       ],
     },
     impact: {

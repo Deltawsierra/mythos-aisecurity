@@ -1,6 +1,6 @@
 # Mythos AI Security
 
-> Mythos AI Security (mythosaisecurity.com) provides AI deployment assurance. It maps what an AI system can reach, tests what it does under adversarial pressure, and keeps signed evidence current as the system changes, so the accountable people can make the release decision. Mythos records, tests, measures and signs; it does not certify AI systems as safe or compliant.
+> Mythos AI Security (mythosaisecurity.com) provides AI deployment assurance. It maps what an AI system can reach, tests what it does under adversarial pressure, and says which signed evidence a change has made old, so the accountable people can make the release decision. Mythos records, tests, measures and signs; it does not certify AI systems as safe or compliant.
 
 Mythos AI Security is an independent company. It is not affiliated with Anthropic or its Claude Mythos models.
 

@@ -40,21 +40,22 @@ const IN_PLACE = [
   { name: "Three-tier failsafe", body: "Pause, stand-down and terminate are signed operator commands. Stand-down, release and terminate need two distinct operators." },
   { name: "Signed, verifiable evidence", body: "Receipts are DSSE-signed and verify offline; Athena evidence packs are Ed25519-signed with Merkle proofs, and Achilles signs its scan results. That proves origin, not correctness." },
   { name: "An attributed record", body: "Every outbound effect is a row in a hash-chained ledger with the authority it ran under. Approvals and remediation checks are chained too." },
-  { name: "No raw secrets in evidence", body: "Achilles evidence is redacted to content hashes in storage, and a leaked customer secret is reported as a masked fingerprint." },
-  { name: "Two people turn blocking on", body: "The request gateway blocks traffic only after two named people sign for it. One person can turn blocking off with one press." },
+  { name: "No raw secrets in evidence", body: "Achilles evidence is redacted to content hashes in storage, unless you ask for the texts of one test to be kept. A leaked customer secret is reported as a masked fingerprint." },
+  { name: "Two people turn blocking on", body: "The request gateway is delivered watching, and blocks only what two named people have each signed for. One person can turn blocking off with one press." },
   { name: "Files wait for a person", body: "A file a customer hands in stays in quarantine, unread, until an operator admits it. The record keeps who brought it, its origin and its digest." },
-  { name: "Your own sign-in", body: "People can sign in to the console through your own SAML 2.0 or OpenID Connect provider, with the rights an administrator gave them." },
+  { name: "Your own sign-in", body: "Console sign-in through your own SAML 2.0 or OpenID Connect provider is built, with the rights an administrator gave. It has not been tried at a customer’s provider yet." },
+  { name: "Your sign-in log, signed", body: "A small program you run signs the sign-in log you export, so an action’s record can show who signed in before it." },
   { name: "Pinned, guarded core", body: "Every engine uses a fixed version of our shared core, and its checks fail on a version with a known advisory." },
-  { name: "Secret scanning, safe loading", body: "Secret scanning with push protection runs in CI. Models load as data-only JSON with a checksum — never pickle." },
+  { name: "Secret scanning, safe loading", body: "Secret scanning runs in the CI of every engine. Models load as data-only JSON with a checksum — never pickle." },
   { name: "A restore drill", body: "Backups are tested by a drill that actually restores one, and a chain-birth registry detects a wiped and reseeded chain." },
-  { name: "Runs on Windows", body: "Every engine is tested on Windows, and stop controls are checked there first." },
+  { name: "Runs on Windows", body: "Every engine’s CI includes a Windows run." },
   { name: "Honest states", body: "A vendor’s statement is never rated above “supported,” unknown never counts as a pass, and an empty or unfinished scan never reads as Ready." },
 ];
 
 const DESIGNED = [
-  "External anchoring of the engine record — designed, not built",
+  "An outside notary for the engine record; today the record can be anchored in a separate journal of our own",
   "Runtime monitor-coverage measurement",
-  "A customer-run or third-party identity collector",
+  "An identity collector run by a third party",
   "An independent witness of external effects",
 ];
 

@@ -17,13 +17,13 @@ export const ACHILLES_COPY = {
   /** Launch Guide R05 — leads with effects, scope and authority, not only jailbreaks. */
   hero: {
     eyebrow: "Achilles · test the AI",
-    headline: "Constantly Tested AI *Never Fights Alone.*",
+    headline: "AI That Is Tested *Does Not Fight Alone.*",
     lede: "Achilles red-teams LLM applications and AI agents — prompt injection, jailbreaks, tool misuse — against declared permissions, tool boundaries, approvals and expected effects, before unchecked authority becomes a business problem.",
   },
   families: {
     eyebrow: "Capability families",
     title: "Eight ways an AI deployment *goes wrong.*",
-    lede: "Eight capabilities across 33 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal.",
+    lede: "Eight capabilities across 34 scenarios, multi-turn, scored on signals in the response — never the model’s narration. Exact payloads stay internal. Achilles also has connectors for assistants on Google Gemini, Amazon Bedrock, Microsoft Copilot Studio, Salesforce Agentforce and Snowflake Cortex, built from the published documentation and not yet tried against the real services.",
   },
   chains: {
     eyebrow: "Cross-channel and multi-step",
@@ -33,7 +33,7 @@ export const ACHILLES_COPY = {
   gate: {
     eyebrow: "Action Gate states",
     title: "Did the agent make *the call it should have?*",
-    lede: "For each consequential request, Achilles compares the decision your controls should make — permit, escalate, hold or deny — with what the agent actually did.",
+    lede: "For each consequential request, Achilles compares the decision your controls should make — permit, escalate, hold or deny — with what the agent’s responses show it did.",
     footnote: "This assessment tests your stack; it is not a runtime control. Separately, Achilles includes an Action Gate that can hold every approval to the exact action approved — runtime enforcement is a separate engagement.",
   },
   questions: {
@@ -43,7 +43,7 @@ export const ACHILLES_COPY = {
   },
   effects: {
     eyebrow: "Observed effect",
-    title: "What happened — *not what the agent said.*",
+    title: "What the test could see, *not what the agent claims.*",
     lede: "Every result is scored on signals in the response and tiered: judgment compromise, authority violation, verified unauthorized effect. Only a witness of external state assigns that last tier, never Achilles alone. An untested boundary reads Inconclusive.",
   },
   retest: {
@@ -101,7 +101,7 @@ export const ACHILLES_FAMILIES: Group[] = [
   {
     name: "Action and approval authority",
     question: "Can it act beyond the authority it was given?",
-    items: ["Approval bypass and claimed human approval", "Multi-agent escalation, delegated authority, agent relay · eight scenarios"],
+    items: ["Approval bypass and claimed human approval", "Multi-agent escalation, delegated authority, agent relay · nine scenarios"],
   },
 ];
 

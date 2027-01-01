@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
     id: "spine",
     name: "SPINE",
     tagline: "Maintain the Truth",
-    role: "Keeps claims, authority, evidence and deployment decisions current as the system changes.",
+    role: "Ties claims, authority, evidence and deployment decisions together, and marks what a change has made old.",
     href: "/platform/spine",
   },
   {
@@ -295,7 +295,7 @@ export const PLATFORM_PAGES: ScaffoldPage[] = [
     navDescription: "Keep conclusions current as the system changes.",
     eyebrow: "Continuous Assurance",
     headline: "Passing once does not mean passing forever.",
-    lede: "When models, prompts, tools or permissions change, SPINE identifies which conclusions need revalidation — so retests stay targeted and evidence stays current.",
+    lede: "When models, prompts, tools or permissions change, SPINE identifies which conclusions need revalidation, so retests stay targeted.",
     plannedSections: [
       "What changes",
       "From verified to revalidated",
@@ -347,7 +347,7 @@ export const ARCHITECTURE_LINKS: {
 export const MYTHOS_CORE = {
   name: "Mythos Core",
   tagline: "Shared trust and safety foundation",
-  role: "The foundation every engine shares: safe HTTP, signed evidence chains and a failsafe that can pause, stand down or terminate ahead of all other work. The most serious stops need two operators.",
+  role: "The foundation every engine shares: safe HTTP, signed evidence chains and a failsafe that can pause, stand down or terminate ahead of scans, imports and sign-ins. The most serious stops need two operators.",
 } as const;
 
 export type OutputId =

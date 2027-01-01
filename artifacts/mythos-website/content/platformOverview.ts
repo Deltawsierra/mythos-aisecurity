@@ -23,13 +23,13 @@ export const OVERVIEW = {
       },
       {
         question: "What can it reach?",
-        answer: "Effective access, not just the roles on paper: what each identity, agent and tool can actually touch, with the authority chain that allows it.",
+        answer: "Effective access, from the identities and grants you supply: what each identity, agent and tool can touch, with the authority chain that allows it.",
         href: "/platform/athena",
         product: "Athena · SPINE",
       },
       {
         question: "What can it do?",
-        answer: "Achilles tests tools, approvals and effects: whether the AI can cause an effect it was not authorized to cause, and what actually happened when it tried.",
+        answer: "Achilles tests tools, approvals and effects: whether the AI can be led to an effect it was not authorized to cause, and what the test could see when it tried.",
         href: "/platform/achilles",
         product: "Achilles",
       },
@@ -89,7 +89,7 @@ export const OVERVIEW = {
   },
   cta: {
     eyebrow: "See it on your system",
-    title: "Start with one AI system. *Leave with proof.*",
+    title: "Start with one AI system. *Leave with evidence.*",
     lede: "A scoped engagement maps one system, tests its boundaries and hands back evidence your security, engineering and risk teams can act on.",
   },
   projects: {

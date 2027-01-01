@@ -26,7 +26,7 @@ export const HOME_CHALLENGE = {
       id: "reach",
       title: "Reach",
       question: "What can it reach?",
-      body: "Data, tools, identities and systems an AI can touch — including the ones nobody declared.",
+      body: "Data, tools, identities and systems an AI can touch, whether declared or found in the checks.",
       icon: "/assets/icons/discovery-eye.svg",
     },
     {
@@ -70,7 +70,7 @@ export const HOME_JOURNEY = {
       id: "discover" as JourneyStageId,
       name: "Discover",
       line: "Discover the surface.",
-      body: "Map the AI systems in scope — models, routes, identities, tools and data — including what nobody declared.",
+      body: "Map the AI systems in scope: models, routes, identities, tools, data, and the undeclared routes the checks find.",
       produces: "System and authority map",
       led: "Athena",
     },
@@ -265,6 +265,6 @@ export const HOME_ENGAGE = {
 } as const;
 
 export const HOME_FINAL = {
-  headline: "Tested Today. *Trusted Tomorrow.*",
+  headline: "Tested Today. *Tested Again When It Changes.*",
   body: "The goal is not to slow human ambition. It is to give teams better proof before they trust AI with meaningful actions.",
 } as const;

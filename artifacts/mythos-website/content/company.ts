@@ -23,10 +23,10 @@ export type Maturity = "Built" | "In development" | "Internal" | "Specified" | "
 
 /** Honest maturity per product, matching what each product page states. */
 export const PRODUCT_MATURITY: { name: string; href: string; maturity: Maturity; note: string }[] = [
-  { name: "Athena", href: "/platform/athena", maturity: "Built", note: "27 scanners, each finding decided against a benign control; Ed25519-signed evidence packs." },
-  { name: "Achilles", href: "/platform/achilles", maturity: "Built", note: "Attacks LLMs and agents over HTTP across 33 scenarios; scan results are signed and join the record." },
+  { name: "Athena", href: "/platform/athena", maturity: "Built", note: "28 scanners, each finding decided against a benign control; Ed25519-signed evidence packs." },
+  { name: "Achilles", href: "/platform/achilles", maturity: "Built", note: "Attacks LLMs and agents over HTTP across 34 scenarios; scan results are signed and join the record." },
   // Built per owner ruling, 29 Oct (claim company.spine-built).
-  { name: "SPINE", href: "/platform/spine", maturity: "Built", note: "Claims, DSSE-signed receipts, coverage and retest-gated closure in place; a customer-run identity collector is planned." },
+  { name: "SPINE", href: "/platform/spine", maturity: "Built", note: "Claims, DSSE-signed receipts, coverage and retest-gated closure in place; a collector you run signs the sign-in log you export." },
   { name: "Minotaur", href: "/platform/validation", maturity: "Internal", note: "Measures Athena and Achilles on planted benchmarks and governs their release. Never sold." },
   { name: "Economic Exposure", href: "/platform/economic-exposure", maturity: "Built", note: "Prices scenarios as ranges and answers four board questions in the console; every example on the site is synthetic." },
   { name: "Hermes", href: "/platform/hermes", maturity: "Exploratory", note: "Early-stage work on physical AI: every domain reads inconclusive today; no customer work." },
