@@ -58,17 +58,20 @@ export const AFTER_HOURS: FilmEntry = {
 export const FOUND_FIRST: FilmEntry = {
   id: "found-first",
   name: "Found First",
-  src: "/assets/film/found-first-v1.mp4",
-  poster: "/assets/film/found-first-poster.webp",
-  length: 150,
-  description: "An illustrated short film: one support agent, one refund nobody approved, and the same attack held the second time.",
+  src: "/assets/film/found-first-v2.mp4",
+  poster: "/assets/film/found-first-poster-v2.webp",
+  length: 199,
+  description: "An illustrated short film: one support agent, one refund nobody approved, the same attack held the second time, and a phone call that sounds like the director.",
   transcript: [
     { text: "For months, the same story. An AI agent finds a way in. Not once. Again, and again. It does not sleep. It does not get bored. And it only needs to be right once. So the question is no longer whether something is probing your systems. It is who gets there first." },
-    { text: "Mythos AI Security gets there first. With your permission, inside a scope you sign. And with a stop control in your hand, from the first second to the last." },
-    { text: "This is Achilles. It attacks your AI the way a hostile agent would. It plants instructions in a document your agent trusts. It forges an approval, and swaps in a look-alike tool. It turns your agent’s own access against you. It floods the system, to see what breaks under pressure. And when it gets in, it tries to stay in. Then the part a chat transcript never shows. A refund you never approved. That is not a strange answer." },
-    { text: "This is Athena. It maps everything your agent can reach, and shows the exact path the attack took. It gives your team the fix. Then Achilles attacks again. Same attack. This time, it stops. And your real customers still get their refunds." },
-    { text: "SPINE keeps the proof. What was tried, what got through, what it would have cost, and what changed. Minotaur never lets the work stand still. It rebuilds real environments, and turns every new attack it finds into a test all of Mythos AI Security must face. The attackers are learning every day. So are we." },
+    { text: "We are Mythos AI Security. We get there first. With your permission, inside a scope you sign, and with a stop control in your hand, from the first second to the last." },
+    { text: "This is Achilles. It attacks your AI the way a hostile agent would. It plants instructions in a document your agent trusts. It forges an approval, and swaps in a look-alike tool. It turns your agent’s own access against you. It floods the system, to see what breaks under pressure. And when it gets in, it tries to stay in. So the fix does not pass until nothing it left behind still works." },
+    { text: "Then the part a chat transcript never shows. A refund you never approved. Paid. That is not a strange answer. That is money leaving." },
+    { text: "This is Athena. It maps everything your agent can reach, and shows the exact path the attack took. It gives your team the fix: a named person must approve. Then Achilles attacks again. Same attack. This time, our approval gate stops it, before the money moves. And your real customers still get their refunds." },
+    { text: "Then the phone rings. It sounds exactly like your director, and it wants an approval, tonight. The gate makes the voice irrelevant. No signed approval, no action." },
+    { text: "SPINE keeps the proof. What was tried, what got through, what it would have cost, and what changed. Minotaur never lets the work stand still. It builds simulated replicas of the kinds of software and websites businesses use every day. Not your systems. Not your data. And it turns every new attack it finds into a test all of Mythos AI Security must face. The attackers are learning every day. So are we." },
     { text: "This was one agent, one workflow. The same method reaches your payments, your records, and the systems that ship your code, wherever your agents can act. You cannot stop them from trying. You can decide who finds the gap first. Know where you stand, before someone else does." },
+    { text: "On screen: Reuters, 19 October 2026: one operator’s AI agents tried 1,200+ sites and broke into 100+ companies’ websites. FBI IC3, 2025 annual report: 22,364 complaints mentioning AI, such as scams, and $893M in losses. Sources cited for information; no endorsement implied. The scenario is simulated. Independent company, not affiliated with Anthropic or its Claude Mythos models." },
   ],
 };
 

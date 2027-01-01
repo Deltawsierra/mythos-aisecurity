@@ -1164,7 +1164,7 @@ export const CLAIMS: Claim[] = [
     status: "approved",
     source: RULING_DEC,
     usedIn: ["/showcase", "/"],
-    note: "Published as supplied. Lines stronger than the register: 'nothing may block or delay a stop' (After Hours); 'it floods the system', 'rebuilds real environments' and 'turns every new attack it finds into a test' (Found First). After Hours lists provider sign-in evidence as planned.",
+    note: "Published as supplied. Lines stronger than the register: 'nothing may block or delay a stop' (After Hours); 'it floods the system', 'maps everything your agent can reach' and 'turns every new attack it finds into a test' (Found First, the version of 1 January 2027). After Hours lists provider sign-in evidence as planned.",
     sentences: [
       "Watch Mythos AI Security at work in two short films: Athena tests an AI assistant, Achilles holds an action for approval and SPINE keeps the signed record.",
       "Watch Athena, Achilles and SPINE work through a night at an invented company, on the real console.",
