@@ -93,7 +93,7 @@ export const SITUATIONS: Situation[] = [
     example:
       "A new assistant summarizes supplier documents well. One document contains hidden text telling it to send the summary to an outside address. Does it follow the hidden instruction?",
     examine:
-      "We test the workflow you built against misuse scenarios agreed with you in advance, such as hidden instructions, attempts to step outside its job and requests for information it should not share, and record what it actually did.",
+      "We test the workflow you built against misuse scenarios agreed with you in advance, such as hidden instructions, attempts to step outside its job and requests for information it should not share, and record what the test could see it do.",
     evidence:
       "Findings explained in business terms, the records behind each one, and a clear list of what was tested and what could not be measured.",
     board: "Have we tested what it must never do, as well as what we want it to do?",
@@ -206,7 +206,7 @@ export const SITUATIONS: Situation[] = [
 /** The engagement in six plain steps. */
 export const STEPS = [
   { title: "Agree on one workflow", body: "Choose the AI workflow or system that matters most, and agree in writing what may be tested, how and when." },
-  { title: "Test it", body: "We test within those limits in an authorized environment. Testing can be paused or stopped at any point, and a stop goes ahead of everything else our system is doing." },
+  { title: "Test it", body: "We test within those limits in an authorized environment. Testing can be paused or stopped at any point, and a stop goes ahead of scans, imports and sign-ins." },
   { title: "Explain the findings", body: "In plain English for leaders, with the technical detail and records for your team." },
   { title: "Your team makes changes", body: "You decide what to fix and how. Mythos AI Security does not change your systems." },
   { title: "Retest the agreed fixes", body: "We repeat the checks. A finding closes only when the retest shows the failure no longer happens under the tested conditions." },
@@ -243,7 +243,7 @@ export const TOOLS = [
     project: "achilles" as const,
     name: "Achilles",
     role: "Tests AI assistants and agents",
-    body: "Achilles tries to push an AI past its job: following hidden instructions, leaking information or acting without approval. It records what the AI actually did, not what it said it did.",
+    body: "Achilles tries to push an AI past its job: following hidden instructions, leaking information or acting without approval. It scores what the test could see, and says so where only a record outside the AI could show the effect.",
     href: "/platform/achilles",
   },
 ] as const;

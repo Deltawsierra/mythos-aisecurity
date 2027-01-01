@@ -37,15 +37,15 @@ export const CA_COPY = {
         "Decisions recomposed, worst-of-N, whenever evidence moves",
         "AI bill of materials drift and workflow changes as triggers",
         "A revalidation planner that names the minimal re-run",
+        "Retest verdicts in the console: closed, still open or inconclusive",
       ],
     },
     inDevelopment: {
       label: "Planned",
       items: [
         "Runtime monitor coverage, including what a monitor did not see",
-        "Retest verdicts shown in the dashboard record",
         "A gate on lasting changes to memory, configuration and installs",
-        "A customer-run collector for sign-in and delegation records",
+        "A collector you run for delegation records",
       ],
     },
   },

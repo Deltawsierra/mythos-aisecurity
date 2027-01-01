@@ -20,7 +20,7 @@ const PRODUCT_HREF = Object.fromEntries(PROJECTS.map((p) => [p.name, p.href]));
 const APPROACH = [
   { key: "athena", product: "Athena", heading: "Maps what it can reach" },
   { key: "achilles", product: "Achilles", heading: "Tests what it does" },
-  { key: "spine", product: "SPINE", heading: "Keeps the evidence current" },
+  { key: "spine", product: "SPINE", heading: "Marks what a change made old" },
 ] as const;
 
 /**

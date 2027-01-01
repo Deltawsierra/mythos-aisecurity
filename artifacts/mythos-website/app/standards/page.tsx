@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /* Per the 26 Oct Master Inventory: SPINE's compliance map covers four frameworks
    plus vertical packs (evidence of gaps, never a certificate); Minotaur keeps a
-   15-standard, 86-clause map with no badges; DSSE, Ed25519 and OpenTelemetry
+   20-standard, 112-clause map with no badges; DSSE, Ed25519 and OpenTelemetry
    GenAI conventions are formats in use. Everything else is referenced only. */
 
 const LADDER = [

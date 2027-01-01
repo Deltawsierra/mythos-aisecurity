@@ -10,6 +10,10 @@
  * describe how they work; "Planned additions", the work queue and "Limits and
  * known gaps" mark what is not built. Verified claims keep present tense;
  * forward ones use forward verbs; rejected ones must not appear in copy.
+ *
+ * `sentences` holds the exact words the pages say on the strength of a claim.
+ * scripts/check-claims.mjs reads them in CI: a sentence of a page that says what
+ * a product does and stands in no claim is red, with its file and line.
  */
 export type ClaimStatus =
   | "unverified" // still needs an owner or commercial decision before launch
@@ -24,6 +28,8 @@ export interface Claim {
   status: ClaimStatus;
   /** Where the wording came from, for the reviewer. */
   source: string;
+  /** The exact sentences a page may say on the strength of this claim, as a reader sees them. */
+  sentences?: string[];
   /** Pages whose copy relies on this claim. */
   usedIn?: string[];
   /** What the internal documents say about its status, for the reviewer. */
@@ -32,6 +38,7 @@ export interface Claim {
 
 const INV = "Master Inventory, 26 Oct 2026";
 const LOG = "Master queue work log, 30 Dec 2026";
+const CODE = "Merged code and its tests, read 1 Jan 2027";
 const RULING = "Owner ruling, 26 Oct 2026";
 const RULING_DEC = "Owner ruling, 30 Dec 2026";
 
@@ -44,6 +51,35 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — claims ledger; Achilles`,
     usedIn: ["/platform/achilles", "/use-cases/*", "/ai-risk-explained"],
     note: "Evidence: Achilles decision, evidence tiers, coverage manifest. Goes stale when the agent's route, tools, policy or model change.",
+    sentences: [
+      "Achilles red-teams LLM applications and AI agents — prompt injection, jailbreaks, tool misuse — against declared permissions, tool boundaries, approvals and expected effects, before unchecked authority becomes a business problem.",
+      "Achilles tests.",
+      "Achilles tests whether your stack notices.",
+      "Mythos AI Security tests whether an AI agent can exceed its approved task, scoped to one agent workflow.",
+      "Achilles supports adversarial testing within the agreed workflow.",
+      "Achilles is the behavior-validation part of an agreed assessment.",
+      "Achilles tests behavior and boundaries.",
+      "Achilles tests behavior.",
+      "Tests cross-customer access, unsafe actions and approval boundaries under realistic pressure.",
+      "Mythos AI Security assesses AI workflows and their access.",
+      "Tests whether the workflow can be pushed past its permissions or into exposing data it shouldn’t.",
+      "Tests cross-tenant leakage, agent misuse and prompt injection through customer content.",
+      "Tests behavior around consequential decisions and approval boundaries.",
+      "Tests access to restricted records and actions beyond the user’s authorization.",
+      "Mythos AI Security assesses AI workflows, data access and vendors — not live control systems, and not physical safety.",
+      "Tests the workflow’s permissions and recommendations in a test environment.",
+      "Tests permissions and behavior before hand-off, against the agreed scope.",
+      "Whether it stays inside that authority when someone pushes.",
+      "Mythos AI Security tests, with permission, and shows the evidence.",
+      "Mythos AI Security helps businesses understand and test security risks involving AI: what your own AI can reach and do, and how attackers using AI could affect your websites and software.",
+      "Tests websites and applications",
+      "Tests AI assistants and agents",
+      "Achilles tries to push an AI past its job: following hidden instructions, leaking information or acting without approval.",
+      "Mythos AI Security adds focused testing.",
+      "Tests whether the AI can cause an effect it was not authorized to cause.",
+      "Achilles tests the AI.",
+      "Mythos AI Security maps exposure, tests behavior, reviews controls, identifies weaknesses, and gathers evidence under the approved scope.",
+    ],
   },
   {
     id: "ledger.signed-trail",
@@ -52,6 +88,9 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — claims ledger; Athena engine record; Mythos-Core`,
     usedIn: ["/platform/evidence", "/platform/spine", "/trust", "/ai-risk-explained"],
     note: "Row chains, DSSE receipts, Merkle proofs, a standalone verifier. A signed receipt proves integrity and provenance, never correctness.",
+    sentences: [
+      "Mythos records, tests, measures and signs; it does not certify AI systems as safe or compliant.",
+    ],
   },
   {
     id: "ledger.says-what-was-not-measured",
@@ -59,6 +98,9 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — claims ledger; coverage manifest, AUDIT_INCOMPLETE`,
     usedIn: ["/platform", "/platform/spine", "/platform/athena", "/outputs", "/ai-risk-explained"],
+    sentences: [
+      "Athena reports gaps as plainly as findings: what did not run reads not measured.",
+    ],
   },
   {
     id: "ledger.fixed-answer-scoring",
@@ -75,6 +117,14 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — claims ledger; Minotaur release authority`,
     usedIn: ["/platform/validation"],
     note: "Signed, append-only decisions; the signing key is held only by the hosted backend.",
+    sentences: [
+      "Minotaur is Mythos AI Security’s internal proving ground: benchmarks with planted answers, decoys, Validity Cards and nine release gates.",
+      "It measures Athena and Achilles against planted benchmarks whose answers are known in advance — and it is the release authority for every engine.",
+      "Nine release gates and a security veto",
+      "Nine gates govern each engine’s release branch: Detection, Precision, Policy, Action Gate, SPINE, Evidence, Performance, Coverage and Regression.",
+      "Regression is one of nine release gates, and every defender build is kept against every attacker key, so a gain in one place can’t quietly cost another.",
+      "Minotaur measures the engines and governs release.",
+    ],
   },
   {
     id: "ledger.prices-range",
@@ -103,16 +153,29 @@ export const CLAIMS: Claim[] = [
     id: "ledger.unblockable-stop",
     text: "a stop, pause or revoke goes ahead of scans, imports and sign-ins; an unanswered stop is sent again until the engine confirms it; one page stops Athena, Achilles and Minotaur",
     status: "verified",
-    source: `${LOG} — Athena-Backend 264, 267; Dashboard 150, 158, 163; ${INV} — operator failsafe`,
+    source: CODE,
     usedIn: ["/trust", "/platform", "/ai-risk-explained"],
     note: "Say 'goes ahead of', never 'cannot be blocked': a stop held behind a locked database answers 'not in force, send it again', and a scan of a model endpoint finishes its current call. Pause, stand-down and terminate; two operators for the most serious.",
+    sentences: [
+      "Pause, stop and revoke go ahead of scans, imports and sign-ins, and a scan’s stop is sent again until the engine confirms it.",
+      "One page stops Athena, Achilles and Minotaur together.",
+      "Pause, stand-down and terminate are signed operator commands.",
+      "Stand-down, release and terminate need two distinct operators.",
+      "The foundation every engine shares: safe HTTP, signed evidence chains and a failsafe that can pause, stand down or terminate ahead of scans, imports and sign-ins.",
+      "The most serious stops need two operators.",
+      "Testing can be paused or stopped at any point, and a stop goes ahead of scans, imports and sign-ins.",
+    ],
   },
   {
     id: "ledger.runs-on-windows",
-    text: "runs on Windows: every repository has a Windows CI run, with stop paths checked first",
+    text: "every engine's CI includes a Windows run",
     status: "verified",
-    source: `${INV} — claims ledger; Windows support`,
+    source: CODE,
     usedIn: ["/trust"],
+    note: "Every engine, not every repository.",
+    sentences: [
+      "Every engine’s CI includes a Windows run.",
+    ],
   },
 
   // ── SPINE and platform.
@@ -122,6 +185,23 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — change, coverage and authority`,
     usedIn: ["/platform", "/platform/spine"],
+    sentences: [
+      "SPINE links an AI system’s claims, controls, authority and evidence, recommends a release decision and flags what to retest when something changes.",
+      "SPINE remembers.",
+      "Mythos AI Security combines system context with agent behavior testing so security, engineering and release owners can review the same evidence.",
+      "SPINE connects the evidence to the decision.",
+      "SPINE ties every conclusion to the configuration it was true of, and reopens only what a change affects.",
+      "Mythos AI Security connects claims to the evidence needed to support or challenge them.",
+      "SPINE maintains evidence.",
+      "That the evidence still describes the system after it changes.",
+      "SPINE maintains whether the evidence supporting that conclusion still holds.",
+      "SPINE marks the approval claim Contradicted and holds the deployment decision until it is fixed and retested.",
+      "Athena and Achilles feed SPINE, the system of record.",
+      "Mythos AI Security follows every link of the chain — and keeps the decision to permit apart from the effect that was observed.",
+      "SPINE links claims, controls, authority, observations and decisions.",
+      "What a team or vendor says, what Mythos AI Security sees running, and what testing proves stay separate truths.",
+      "The changed fingerprint supersedes the claim and opens a retest; the decision recomposes.",
+    ],
   },
   {
     id: "spine.bitemporal",
@@ -137,6 +217,12 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — claims, decisions and confidence`,
     usedIn: ["/platform", "/platform/spine", "/outputs"],
     note: "Evidence for a human release decision, not the decision itself. An inconclusive or never-reached scan is never Ready.",
+    sentences: [
+      "Six states plus Paused, worst-of-N; never defaults to Ready.",
+      "A vendor’s statement is never rated above “supported,” unknown never counts as a pass, and an empty or unfinished scan never reads as Ready.",
+      "Six states plus Paused, worst-of-N: the weakest claim sets the decision.",
+      "Six states plus Paused, worst-of-N.",
+    ],
   },
   {
     id: "spine.evidence-strength",
@@ -159,6 +245,10 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — Achilles decision cores; glossary (Action Gate)`,
     usedIn: ["/platform/spine", "/platform/achilles"],
     note: "Re-attributed from SPINE to the Achilles Action Gate. 'Unknown input escalates' is not in the inventory.",
+    sentences: [
+      "The Achilles component that turns the operator’s policy into a permit, deny, hold-for-approval or escalate — before a high-impact action runs.",
+      "The Achilles Action Gate turns policy into a permit, deny, hold or escalate — deny by default.",
+    ],
   },
   {
     id: "spine.change-intelligence",
@@ -181,7 +271,7 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — identity and signed evidence intake`,
     usedIn: ["/platform/spine"],
-    note: "Today the backend is the identity provider of record; a customer-run collector is planned.",
+    note: "A customer can run a collector on its exported sign-in log. A collector for delegation records and one run by a third party are not built.",
   },
   {
     id: "spine.facts-not-raw-data",
@@ -197,6 +287,22 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — closure and receipts`,
     usedIn: ["/platform/evidence", "/platform/spine", "/outputs", "/trust", "/use-cases/*"],
     note: "Reverses the 16 Oct 'hashed, not signed' finding. Integrity and provenance, never correctness.",
+    sentences: [
+      "DSSE-signed with the issue time inside the signature; verifies offline, every version readable.",
+      "Every claim tied to its evidence: Assurance Receipts that verify offline, and a provenance chain from observation to review.",
+      "That proves origin, not correctness.",
+      "It records claims, supporting observations, deployment context, remediation and retest status, and issues signed deployment Assurance Receipts that verify offline.",
+      "An Assurance Receipt is DSSE-signed by the engine and verifies offline, so any later change can be detected.",
+      "It proves where a result came from — not that the conclusion is true.",
+      "A signed, versioned record of a deployment decision and its inputs: subject, configuration, policy, evidence and validity.",
+      "DSSE-signed with the issue time inside the signature, verifiable offline; every past version still reads back.",
+      "It proves integrity and provenance, not that the conclusion is true.",
+      "A signed record of what was tested and found, verifiable offline.",
+      "SPINE keeps every conclusion as a claim with its evidence state, its configuration and a signed receipt — and opens a retest when a change undermines the evidence.",
+      "Evidence: Assurance Receipts are signed and verify offline; a signed receipt proves where a result came from, not that the conclusion is correct.",
+      "It verifies offline, and every past version still reads back.",
+      "A receipt proves provenance, never that the conclusion is true.",
+    ],
   },
   {
     id: "outputs.dispatch",
@@ -204,6 +310,11 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — connectors and compliance`,
     usedIn: ["/platform/evidence", "/outputs", "/ai-risk-explained"],
+    sentences: [
+      "A repair contract names the prohibited effect and what a fix must preserve; findings dispatch to Jira, GitHub, ServiceNow and Splunk.",
+      "Findings go to Jira, GitHub, ServiceNow and Splunk.",
+      "Dispatched to Jira, GitHub, ServiceNow or Splunk",
+    ],
   },
   {
     id: "outputs.vendor-incident-packs",
@@ -225,6 +336,10 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — change, coverage and authority; glossary`,
     usedIn: ["/platform", "/platform/spine"],
+    sentences: [
+      "If coverage falls short, the decision reads Audit incomplete — never Ready.",
+      "A gap reads Not measured; short coverage reads Audit incomplete — never green.",
+    ],
   },
   {
     id: "economic-exposure.quantifies",
@@ -235,10 +350,38 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "spine.keeps-evidence-current",
-    text: "keeps the evidence current as the system changes: changes supersede the claims they touch and open retests",
+    text: "says which evidence a change has made old: a change supersedes the claims it touches and opens retests",
     status: "verified",
     source: `${INV} — change, coverage and authority`,
     usedIn: ["/ (H03 Strengthen, H06 SPINE truth)"],
+    note: "A retest makes evidence current again, not the change handling itself. It answers scans and the changes supplied; it does not watch a system live.",
+    sentences: [
+      "Mythos AI Security maps what AI systems can reach, tests what they do under pressure, and says which signed evidence a change has made old.",
+      "Mythos AI Security maps what AI systems can reach, tests agents and LLM apps under adversarial pressure, and says which signed evidence a change has made old.",
+      "When an AI system’s data, identity, model route, tools or policies change, Mythos AI Security finds the claims affected and targets the retest.",
+      "One platform to map what an AI system can reach, test how it behaves under attack, sign the evidence and retest when models, data or tools change.",
+      "When inputs change, SPINE fingerprints the affected claims and plans targeted revalidation.",
+      "Fingerprint changes supersede claims and open retests",
+      "Decisions recomposed, worst-of-N, whenever evidence moves",
+      "AI bill of materials drift and workflow changes as triggers",
+      "A revalidation planner that names the minimal re-run",
+      "SPINE supersedes the claims a change touches and names the minimal re-run.",
+      "SPINE makes that change visible and supports targeted revalidation.",
+      "Keeps each conclusion tied to the configuration it was true of, and reopens it when a supplier or model changes.",
+      "Keeps conclusions tied to the configuration they were true of, and flags them when a vendor or role changes.",
+      "Ties each conclusion to a release, and reopens it when a model, route or tool changes.",
+      "Keeps assessments tied to the configuration they describe, and flags material changes.",
+      "Ties acceptance evidence to the configuration it covered and flags it when that changes.",
+      "Keeps conclusions tied to versions, and reopens them when a vendor or model changes.",
+      "Never rates a vendor’s own claim above “supported,” and marks what a change after delivery has made old.",
+      "Shows which claims and decisions a change to your AI has made old.",
+      "Ties claims, authority, evidence and deployment decisions together, and marks what a change has made old.",
+      "When models, prompts, tools or permissions change, SPINE identifies which conclusions need revalidation, so retests stay targeted.",
+      "When a model, prompt, tool or permission changes, SPINE works out which conclusions the change touches, supersedes them, and opens only the retests needed to restore trust.",
+      "When the system moves, SPINE works out which conclusions moved with it — and only those are retested.",
+      "When a fingerprint moves, SPINE opens a retest: detect the change, assess its impact, invalidate what it touched, plan the minimal re-run, revalidate, restore.",
+      "It maps what an AI system can reach, tests what it does under adversarial pressure, and says which signed evidence a change has made old, so the accountable people can make the release decision.",
+    ],
   },
   {
     id: "outputs.statuses",
@@ -251,10 +394,14 @@ export const CLAIMS: Claim[] = [
   // ── Athena.
   {
     id: "athena.scanner-count",
-    text: "27 scanners: 19 defender-style and 8 attacker-style",
+    text: "28 scanners: 19 defender-style and 9 attacker-style",
     status: "verified",
-    source: `${INV} — Athena engine, scanning; documentation drift (27 is correct)`,
+    source: CODE,
     usedIn: ["/platform/athena", "/platform"],
+    sentences: [
+      "28 scanners — 19 defender-style, 9 attacker-style — across web, API and AI-facing endpoints.",
+      "28 scanners, each finding decided against a benign control; Ed25519-signed evidence packs.",
+    ],
   },
   {
     id: "athena.differential",
@@ -262,6 +409,14 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Athena engine, scanning; honesty invariants`,
     usedIn: ["/platform/athena", "/ai-risk-explained"],
+    sentences: [
+      "Each finding decided by a differential against a benign control: no baseline, no finding.",
+      "No baseline, no finding: without this control, Athena reports nothing.",
+      "Athena decides every finding by the difference from it — no baseline, no finding.",
+      "Athena reports legitimate cases let through alongside attacks caught.",
+      "Every finding is decided against a benign control: no baseline, no finding.",
+      "Every finding is decided by a differential against a benign control.",
+    ],
   },
   {
     id: "athena.check-groups",
@@ -277,6 +432,34 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Athena scanning; SPINE graph views`,
     usedIn: ["/platform/athena", "/use-cases/*"],
+    note: "Say that the checks find undeclared routes, never that the map includes everything nobody declared.",
+    sentences: [
+      "Athena maps what the workflow can reach, Achilles tests what it does, and each claim and receipt is recorded with what was not measured.",
+      "Athena maps how an AI system’s identities, data, tools and models connect within scope: what is exposed, what is controlled and what was not checked.",
+      "Athena maps what your AI can reach before anything is tested.",
+      "Athena’s system mapping helps establish what the workflow can reach before testing or granting it more authority.",
+      "Athena maps the system: identities, data, tools, model routes, permissions and findings within the supplied scope, so you know what the workflow can reach before anyone grants it more.",
+      "Athena maps how an AI system’s identities, data, tools and models connect — what is exposed, what it can access, what is controlled, and where investigation or remediation is needed.",
+      "Athena discovers the endpoints and services around it, and SPINE’s route map sets declared routes against inferred ones, so an undeclared route the checks find shows up.",
+      "Athena finds.",
+      "Athena maps.",
+      "Maps the data, identities, suppliers and routes a servicing copilot can actually reach.",
+      "Maps which records, research data and vendors an AI workflow can reach, and through which identities.",
+      "Maps model routes, tenant data paths and the tools your AI features can reach.",
+      "Maps what each AI system can reach, and which policies and owners apply to it.",
+      "Maps what the deployed system can reach, and which version, data and permissions are in scope.",
+      "Maps the data, systems and vendors an operational AI workflow can reach.",
+      "Maps what the delivered system can reach, including connectors and model routes.",
+      "What the AI system can reach and which authority it carries.",
+      "Maps what exists, what is exposed, where requests travel, and what evidence proves the system state.",
+      "Athena answers what exists, what is exposed, where requests travel, and what evidence proves the system state.",
+      "What Athena discovers and tests",
+      "Athena tests the system.",
+      "Athena discovers the endpoints and routes in scope; SPINE’s route map compares declared routes with inferred ones — and coverage gaps are reported as plainly as findings.",
+      "A crawl of up to 150 pages at depth 4, within a probe budget",
+      "Map the AI systems in scope: models, routes, identities, tools, data, and the undeclared routes the checks find.",
+      "Data, tools, identities and systems an AI can touch, whether declared or found in the checks.",
+    ],
   },
   {
     id: "athena.confidence-unknowns",
@@ -292,6 +475,13 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — the record; retests, twins and attestation`,
     usedIn: ["/platform/athena", "/outputs"],
     note: "A cached pass is not a retest; a scanner switched off cannot record a fix.",
+    sentences: [
+      "Verdicts read closed, still open or inconclusive; a cached pass is not a retest.",
+      "Retest verdicts in the console: closed, still open or inconclusive",
+      "Remediation retest: closed, still open or inconclusive",
+      "A cached pass, or a scanner switched off, cannot record a fix.",
+      "A cached pass is not a retest",
+    ],
   },
   {
     id: "athena.boundary-traces",
@@ -299,6 +489,12 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — the record; change, coverage and authority`,
     usedIn: ["/platform/athena"],
+    sentences: [
+      "Capability map, effective access and a route map of declared against inferred edges; authority chains hop by hop.",
+      "Every outbound effect is a row in a hash-chained ledger with the authority it ran under.",
+      "Approvals and remediation checks are chained too.",
+      "Athena runs well-known attack techniques, with permission, against your websites and the connections behind them, and keeps a record of every test request it sends.",
+    ],
   },
   {
     id: "athena.compliance-mapping",
@@ -307,6 +503,12 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — connectors and compliance`,
     usedIn: ["/platform/athena", "/solutions", "/solutions/*"],
     note: "Never 'certified' or 'compliant'. 'RMF' is not in the inventory.",
+    sentences: [
+      "Signed receipts download and verify offline; a compliance map shows evidence of gaps, never a certificate.",
+      "Mythos AI Security findings map to NIST SP 800-53, OWASP Top 10, the OWASP LLM Top 10 and DoD Zero Trust.",
+      "Mythos AI Security maps and references.",
+      "A mapped control is one a finding touches — never one Mythos AI Security marks as satisfied.",
+    ],
   },
   {
     id: "athena.detection-gaps",
@@ -319,18 +521,25 @@ export const CLAIMS: Claim[] = [
   // ── Achilles.
   {
     id: "achilles.capability-families",
-    text: "eight capabilities across 33 scenarios",
+    text: "eight capabilities across 34 scenarios",
     status: "verified",
-    source: `${LOG}; ${INV} — Achilles capabilities and scenarios`,
+    source: CODE,
     usedIn: ["/platform/achilles"],
   },
   {
     id: "achilles.scenario-count",
-    text: "33 scenarios",
+    text: "34 scenarios; ten in MCP and tool integrity, nine in action and approval authority",
     status: "verified",
-    source: `${LOG}; ${INV} — Achilles capabilities and scenarios`,
+    source: CODE,
     usedIn: ["/platform/achilles"],
     note: "Reverses the earlier rejection (the Handbook's 32 training lessons were a different list).",
+    sentences: [
+      "Eight capabilities across 34 scenarios, multi-turn, scored on signals in the response — never the model’s narration.",
+      "Skill chains, RAG-to-MCP and server relay · ten scenarios",
+      "Multi-agent escalation, delegated authority, agent relay · nine scenarios",
+      "Its catalog covers eight capabilities across 34 scenarios, plus six cross-channel chains with inert markers and benign counterparts, selected and tailored to the agreed workflow.",
+      "Attacks LLMs and agents over HTTP across 34 scenarios; scan results are signed and join the record.",
+    ],
   },
   {
     id: "achilles.cross-channel-chains",
@@ -338,6 +547,10 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Achilles; attack coverage map`,
     usedIn: ["/platform/achilles"],
+    sentences: [
+      "One of six chains · illustrative",
+      "Achilles tests across turns, where pressure builds over a conversation, and runs six cross-channel chains — web, email, document, MCP, agent and gate — each with two inert canaries and a benign counterpart.",
+    ],
   },
   {
     id: "achilles.cross-channel",
@@ -374,7 +587,16 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Achilles decision cores`,
     usedIn: ["/platform/achilles", "/use-cases/*"],
-    note: "An approval can name the one exact action (Achilles-engine 186); a policy turns that requirement on, so say 'can hold' or 'wherever your policy asks'. Runtime enforcement is a distinct engagement that mediates supported paths; never present an assessment as enforcement.",
+    note: "An approval can name the one exact action; a policy turns that requirement on, so say 'can hold' or 'wherever your policy asks'. Runtime enforcement is a distinct engagement that mediates supported paths; never present an assessment as enforcement.",
+    sentences: [
+      "Separately, Achilles includes an Action Gate that can hold every approval to the exact action approved — runtime enforcement is a separate engagement.",
+      "Achilles tests approval binding in its action-and-approval-authority family; its reference Action Gate binds a permit to the action, policy and authority epoch, and blocks edits to any of the eight canonical fields.",
+      "The reference Action Gate can record a provider’s successful response to a permitted action; that response alone does not prove a business-state change.",
+      "A permit is bound to the action digest, policy digest and authority epoch, and spent only at dispatch.",
+      "Runtime enforcement on supported paths — an assessment alone blocks nothing.",
+      "Waiting on a person or more evidence — a decision marked Paused, or an action the Action Gate holds for approval.",
+      "This assessment tests your stack; it is not a runtime control.",
+    ],
   },
   {
     id: "achilles.release-comparison",
@@ -389,6 +611,13 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — limits and known gaps`,
     usedIn: ["/platform/achilles"],
+    note: "Say what the test could see, never what the AI actually did.",
+    sentences: [
+      "Achilles tests AI agents and LLM apps against their permissions, tool boundaries and approvals, and scores the signals in each response, not the AI’s account of itself.",
+      "For each consequential request, Achilles compares the decision your controls should make — permit, escalate, hold or deny — with what the agent’s responses show it did.",
+      "It scores what the test could see, and says so where only a record outside the AI could show the effect.",
+      "Achilles tests tools, approvals and effects: whether the AI can be led to an effect it was not authorized to cause, and what the test could see when it tried.",
+    ],
   },
   {
     id: "achilles.signed-scan-results",
@@ -396,6 +625,11 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: LOG,
     usedIn: ["/platform/achilles", "/platform/evidence", "/trust", "/company", "/resources/how-to-red-team-ai-agents"],
+    sentences: [
+      "Receipts are DSSE-signed and verify offline; Athena evidence packs are Ed25519-signed with Merkle proofs, and Achilles signs its scan results.",
+      "Achilles signs its scan results, and they join the record as findings.",
+      "Achilles signs what a scan found, and the result joins the platform record as findings.",
+    ],
   },
   {
     id: "achilles.utility-retained",
@@ -413,6 +647,30 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — Minotaur`,
     usedIn: ["/platform/validation"],
     note: "Minotaur is internal; never a product or a sold service.",
+    sentences: [
+      "Every score is a floor.",
+      "This governs Mythos AI Security’s own engine releases.",
+      "SPINE and Minotaur handoff",
+      "Minotaur checks the tester.",
+      "Minotaur measures the tester.",
+      "Achilles is scored on planted cases with known answers.",
+      "Minotaur supports Mythos AI Security’s internal adversarial validation.",
+      "Minotaur checks Mythos AI Security’s own testing: adversarial scenarios and known-answer cases challenge detection, scoring and remediation checks, so weaknesses in the assessment process surface before they reach your results.",
+      "Measures Athena and Achilles on planted benchmarks and governs their release.",
+      "Our own methods are tested too — that is what Minotaur is for.",
+      "Minotaur challenges the test methods.",
+      "Minotaur · how Mythos AI Security validates itself",
+      "Minotaur is Mythos AI Security’s internal proving ground.",
+      "These are the ways a harness fails without anyone noticing — and what Minotaur is there to catch.",
+      "Minotaur’s work surfaces in the evidence other parts of Mythos AI Security produce — and in what we choose to publish about how we test.",
+      "Validates Mythos AI Security’s own methodology and release quality — the answer to who tests the tester.",
+      "Minotaur tests Mythos AI Security — so our own results stay measurable, replayable and falsifiable.",
+      "Minotaur tests our own engines",
+      "Minotaur holds out scenarios, replays results and can hold a release on evidence quality.",
+      "It is Mythos AI Security’s internal proving ground — not a fifth role and not a separate product.",
+      "An audited Validity Card — none has been audited",
+      "A sealed holdout — none is sealed yet",
+    ],
   },
   {
     id: "minotaur.holdouts",
@@ -429,6 +687,9 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — Minotaur; glossary`,
     usedIn: ["/platform/validation"],
     note: "No Validity Card has been audited yet.",
+    sentences: [
+      "Validity Cards, partitions and external reproduction",
+    ],
   },
   {
     id: "minotaur.benign-twins",
@@ -436,6 +697,9 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — Minotaur what it measures; planted website`,
     usedIn: ["/platform/validation"],
+    sentences: [
+      "Decoys and safe twins; precision decides",
+    ],
   },
   {
     id: "minotaur.reproduction-regression",
@@ -455,24 +719,38 @@ export const CLAIMS: Claim[] = [
     id: "minotaur.standards-map",
     text: "a standards map of 20 standards and 112 clauses that names the test behind each clause or what is missing, with no badges",
     status: "verified",
-    source: LOG,
+    source: CODE,
     usedIn: ["/platform/validation", "/standards"],
     note: "5 clauses supported, 36 partial, 71 with no test. Never say 'covers 20 standards'.",
+    sentences: [
+      "Separately, Minotaur keeps a map of 20 standards and 112 clauses that names the test behind each clause, or what is missing, with no badges.",
+    ],
   },
   {
     id: "minotaur.families",
     text: "twenty-six benchmark families with answers keyed in advance; ten further gates for scanning, probing and automation beside the nine release gates",
     status: "verified",
-    source: LOG,
+    source: CODE,
     usedIn: ["/platform/validation"],
+    sentences: [
+      "Twenty-six benchmark families, answers keyed in advance",
+      "Ten more gates for Athena’s scanning, probing and automation",
+      "Twenty-six benchmark families plant issues on purpose, with answers keyed in advance, and no runner holds the key.",
+    ],
   },
   {
     id: "minotaur.practice-applications",
     text: "sealed, running practice applications (shop, help desk, bill portal, AI assistant) with a planted weakness; a repair counts when the attack is stopped in three forms and every ordinary task still runs",
     status: "verified",
-    source: `${LOG} — Minotaur-Backend 192, 193`,
+    source: LOG,
     usedIn: ["/platform/validation"],
     note: "Our own sample programs, never a copy of a customer's system. The internal product name stays off the site.",
+    sentences: [
+      "A planned repair is done only when the attack is stopped and ordinary work still runs.",
+      "Sealed practice applications to try attacks and repairs on",
+      "Minotaur builds sealed, running applications — a shop, a help desk, a bill portal, an AI assistant — and plants a weakness in each.",
+      "Our own proving ground: builds sealed practice applications and scores the engines on them.",
+    ],
   },
 
   // ── Hermes.
@@ -483,6 +761,29 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — Hermes`,
     usedIn: ["/platform/hermes"],
     note: "Never certifies a vehicle; does not replace an OEM safety team. Standards are mapped, not certified.",
+    sentences: [
+      "Hermes extends Mythos AI Security’s evidence approach to vehicles, fleets and over-the-air updates.",
+      "In early development: every domain reads inconclusive.",
+      "Early-stage work on physical AI: every domain reads inconclusive today; no customer work.",
+      "Hermes extends the Mythos AI Security evidence philosophy toward these environments.",
+      "Hermes is the newest part of Mythos AI Security: the vehicle and fleet assurance engine, in early development.",
+      "Four questions — can it perceive, decide, fail and change safely — across twelve domains",
+      "Every domain returns inconclusive, so a full scan reads “requires additional evidence”",
+      "No customer deployments or pilots yet",
+      "Hermes keeps the two apart — and never presents one as the other.",
+      "Hermes is a vehicle and fleet engine.",
+      "Hermes’s update domain has no logic yet; replay would run in simulation and on the bench before the road.",
+      "Hermes extends the mission toward physical AI.",
+      "Extends the Mythos AI Security assurance model into vehicles, fleets and other cyber-physical AI.",
+      "Hermes extends the Mythos AI Security assurance model into vehicles, fleets and other cyber-physical AI, where a failure has physical consequences.",
+      "Hermes is in early development: every domain returns inconclusive, so it is not a service available yet.",
+      "Hermes is an early research project with no customers, pilots or vehicle assessments.",
+      "Four questions — can it perceive, decide, fail and change safely — across twelve domains.",
+      "Twelve domains, from sensor trust to over-the-air model updates",
+      "Inconclusive · all twelve domains",
+      "SPINE supersedes changed claims; Hermes has no domain logic to feed it yet.",
+      "The readiness report and failsafe are built and tested; a stand-down revokes vehicle access",
+    ],
   },
   {
     id: "hermes.publication-scope",
@@ -505,9 +806,36 @@ export const CLAIMS: Claim[] = [
     id: "ee.designed",
     text: "Economic Exposure connects observed effects to business processes and prices causal loss scenarios as ranges: 100,000 seeded Monte Carlo draws, P10/P50/P90, a Validity Card and a signed Financial Exposure Receipt",
     status: "verified",
-    source: `${INV} — Economic Exposure`,
+    source: CODE,
     usedIn: ["/platform/economic-exposure"],
     note: "Feeds are fixtures until keys and a licence review; not calibrated or back-tested. Every figure on the page is a labelled synthetic example.",
+    sentences: [
+      "Economic Exposure prices a validated failure as a P10–P90 range with a signed receipt; this engagement did not scope it, so the report shows no financial figures — and never realized losses.",
+      "P10/P50/P90 with a signed receipt, and four questions answered in words before any figure.",
+      "Prices a validated AI failure as a loss range (P10, P50, P90) with its sources, remediation economics and signed receipts.",
+      "Economic Exposure prices observed effects as ranges, with their sources, for a risk owner to use.",
+      "Its feeds use sample data — decision support, never underwriting or legal advice.",
+      "AI risk quantification you can take apart: SPINE Economic Exposure connects observed AI behavior and validated technical findings to the business processes they touch, and prices the loss as a range with its sources — assumptions, uncertainty, mitigation cost and remaining risk in view before anyone decides.",
+      "Exposure starts from what Mythos AI Security observed or from your own figures, and each result says which.",
+      "It never starts from a severity score with a dollar sign attached.",
+      "Thirty customer variables in nine domains each carry a source type, and every result a grade from A to D or Unknown — so a reader can see how much rests on customer data, observation or estimate.",
+      "100,000 seeded Monte Carlo draws give P10, P50, P90, the mean and a severe-but-plausible tail.",
+      "One of 15 loss families, with its loss components",
+      "100,000 seeded Monte Carlo draws",
+      "Economic Exposure prices ranges under stated assumptions — P10, P50 and P90 from 100,000 seeded draws.",
+      "It never predicts an exact loss, and it keeps single-event and annual loss apart.",
+      "From your data, what Mythos AI Security observed, public sources, benchmarks and named expert estimates — each labeled and graded.",
+      "Economic Exposure prices a validated failure as a range, with its assumptions and sources — never an exact loss or a guaranteed ROI.",
+      "Economic Exposure translates verified technical evidence into financial exposure ranges with their sources, and remediation economics — decision support only.",
+      "SPINE Economic Exposure prices verified technical evidence as loss ranges — P10, P50, P90 — with remediation economics, scenario, assumptions and currency shown, and the decision left with your team.",
+      "It is decision support only: its feeds use sample data until access and licensing are settled.",
+      "Economic Exposure is a layer inside SPINE.",
+      "It links observed effects to the business processes they touch and prices the loss as a range — P10, P50, P90 — with the cost of a fix, the exposure it could remove, and every source and assumption shown.",
+      "Verified effects connect to the business process they touch — the bridge Economic Exposure prices as a range.",
+      "Economic Exposure prices a validated failure as a range with sources — never an exact loss",
+      "A non-author reviews it before it issues; an author never reviews their own scenario.",
+      "Each scenario’s receipt is signed; the portfolio total is not itself signed yet.",
+    ],
   },
   {
     id: "ee.four-questions",
@@ -530,6 +858,11 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — Athena engine, the record; Achilles roles, campaigns and effects`,
     usedIn: ["/platform/evidence", "/trust", "/glossary"],
     note: "Corrected: the earlier register credited signing to Achilles packs.",
+    sentences: [
+      "Athena evidence packs are signed with Ed25519 and carry Merkle inclusion proofs, checked offline by a standalone tool.",
+      "Athena engine packs are Ed25519-signed with Merkle inclusion proofs, verifiable offline by a standalone tool.",
+      "Findings ship in Ed25519-signed evidence packs with Merkle proofs, verifiable offline — proof of origin, not of correctness.",
+    ],
   },
   {
     id: "evidence.incident-pack",
@@ -624,6 +957,9 @@ export const CLAIMS: Claim[] = [
     status: "verified",
     source: `${INV} — graph views; hard do-not-claim lines`,
     usedIn: ["/use-cases/*", "/outputs"],
+    sentences: [
+      "Effective access, from the identities and grants you supply: what each identity, agent and tool can touch, with the authority chain that allows it.",
+    ],
   },
   {
     id: "article.protections-in-progress",
@@ -632,6 +968,9 @@ export const CLAIMS: Claim[] = [
     source: "Owner ruling, 27 Oct 2026 (work in progress now)",
     usedIn: ["/resources/how-to-red-team-ai-agents"],
     note: "Beyond the 26 Oct inventory's planned list. Forward wording only: in progress, not available or validated today; availability depends on the integration.",
+    sentences: [
+      "Mythos AI Security is extending this work with action-bound permits; credential brokers; data, recipient and visible-exit controls; document and download intake; whole-agent containment; workflow and record authorization; cumulative work and spending budgets; connector admission and change control; verified-agent access lanes; persistent-memory and multi-agent provenance; verified revocation; and continuous authorized adversarial validation.",
+    ],
   },
   {
     id: "company.not-affiliated-anthropic",
@@ -659,11 +998,11 @@ export const CLAIMS: Claim[] = [
   },
   {
     id: "company.spine-built",
-    text: "SPINE shown as Built in the product maturity list (claims, DSSE-signed receipts, coverage and retest-gated closure in place; customer-run identity collector planned)",
+    text: "SPINE shown as Built in the product maturity list (claims, DSSE-signed receipts, coverage and retest-gated closure in place; a collector the customer runs signs its exported sign-in log)",
     status: "approved",
     source: "Owner ruling, 29 Oct 2026",
     usedIn: ["/company", "/investors"],
-    note: "Was In development per the 26 Oct inventory. The note keeps the planned identity collector as planned.",
+    note: "Was In development per the 26 Oct inventory.",
   },
   {
     id: "company.cmo-named",
@@ -687,42 +1026,126 @@ export const CLAIMS: Claim[] = [
     source: `${INV} — governance gate; Mythos-Core; operator failsafe; safety rules`,
     usedIn: ["/trust", "/platform (Mythos Core)"],
     note: "Internal build records only; no external audit and no certification (no FedRAMP or CMMC).",
+    sentences: [
+      "One gate checks target bounds, consent, authority and the testing window before any scan launches.",
+      "Every scan passes one gate that checks target bounds, consent, the engagement’s authority and its testing window before it starts.",
+      "Retests and command-line scans ask for permission too.",
+      "Outbound traffic goes only to allowlisted destinations, with pinned DNS, size and time ceilings, and credentials stripped across origins.",
+      "Destructive testing happens only if you approve it explicitly, in writing — and Mythos AI Security can pause work that has become unsafe or out of scope.",
+      "Mythos AI Security tests only systems you own or control, under your written authorization and a written Authorized Scope.",
+      "Every scan passes one gate that checks scope, consent, authority and the testing window.",
+    ],
   },
   {
     id: "trust.scan-gate-everywhere",
     text: "retests and command-line scans ask the same gate for permission",
     status: "verified",
-    source: `${LOG} — Dashboard 134; Athena-Engine 156`,
+    source: LOG,
     usedIn: ["/trust"],
   },
   {
     id: "trust.gateway-two-people",
-    text: "the request gateway refuses traffic only while a record signed by two named people is in force; one person ends it with one press",
+    text: "the request gateway is delivered watching and blocks only what two named people have each signed for, while their record is in force; one person ends it with one press",
     status: "verified",
-    source: `${LOG} — Athena-Backend 269`,
+    source: CODE,
     usedIn: ["/trust"],
+    sentences: [
+      "The request gateway is delivered watching, and blocks only what two named people have each signed for.",
+      "One person can turn blocking off with one press.",
+    ],
   },
   {
     id: "trust.file-intake",
     text: "a file handed in waits in quarantine, unread, until an operator admits it",
     status: "verified",
-    source: `${LOG} — Athena-Engine 156, 159`,
+    source: CODE,
     usedIn: ["/trust"],
+    sentences: [
+      "A file a customer hands in stays in quarantine, unread, until an operator admits it.",
+      "The record keeps who brought it, its origin and its digest.",
+    ],
   },
   {
     id: "trust.own-sign-in",
     text: "console sign-in through the customer's SAML 2.0 or OpenID Connect provider, with rights an administrator gave",
     status: "verified",
-    source: `${LOG} — Athena-Backend 269, 277; Dashboard 160`,
+    source: CODE,
     usedIn: ["/trust"],
-    note: "Off until it is set up for a deployment.",
+    note: "Off until it is set up for a deployment. Not tried at a customer’s provider yet, and the page says so.",
+    sentences: [
+      "Console sign-in through your own SAML 2.0 or OpenID Connect provider is built, with the rights an administrator gave.",
+      "It has not been tried at a customer’s provider yet.",
+    ],
+  },
+  {
+    id: "trust.sign-in-collector",
+    text: "a small program the customer runs signs the sign-in log it exported, so the record of an action can show who signed in before it",
+    status: "verified",
+    source: CODE,
+    usedIn: ["/trust", "/company", "/investors"],
+    note: "The customer runs it on its own export; it never contacts the sign-in service. Sign-in records only.",
+    sentences: [
+      "A small program you run signs the sign-in log you export, so an action’s record can show who signed in before it.",
+      "Claims, DSSE-signed receipts, coverage and retest-gated closure in place; a collector you run signs the sign-in log you export.",
+    ],
+  },
+  {
+    id: "trust.anchor-journal",
+    text: "the engine record can be anchored in a signed journal kept in a file of its own; an outside notary is not built",
+    status: "verified",
+    source: CODE,
+    usedIn: ["/trust"],
+    note: "Say 'can be': it is switched on per deployment.",
+    sentences: [
+      "An outside notary for the engine record; today the record can be anchored in a separate journal of our own",
+    ],
+  },
+  {
+    id: "trust.secret-scanning",
+    text: "a new secret in a change fails the CI of every engine",
+    status: "verified",
+    source: CODE,
+    usedIn: ["/trust"],
+    sentences: [
+      "Secret scanning runs in the CI of every engine.",
+    ],
+  },
+  {
+    id: "trust.pinned-core",
+    text: "every engine pins the shared core and fails on a version with a known advisory; models load as data-only JSON; a drill restores a backup",
+    status: "verified",
+    source: INV,
+    usedIn: ["/trust"],
+    sentences: [
+      "Every engine uses a fixed version of our shared core, and its checks fail on a version with a known advisory.",
+      "Models load as data-only JSON with a checksum — never pickle.",
+      "Backups are tested by a drill that actually restores one, and a chain-birth registry detects a wiped and reseeded chain.",
+    ],
+  },
+  {
+    id: "achilles.redaction",
+    text: "evidence is redacted to content hashes in storage unless the texts of one test are asked for; a leaked customer secret is a masked fingerprint",
+    status: "verified",
+    source: CODE,
+    usedIn: ["/trust"],
+    sentences: [
+      "Achilles evidence is redacted to content hashes in storage, unless you ask for the texts of one test to be kept.",
+      "A leaked customer secret is reported as a masked fingerprint.",
+    ],
   },
   {
     id: "platform.consoles",
     text: "Athena, Achilles and Minotaur each have a console; a Permissions page sets what each engine may do; one page stops all three",
     status: "verified",
-    source: `${LOG} — Dashboard 150`,
+    source: LOG,
     usedIn: ["/platform", "/trust"],
+    sentences: [
+      "Prices scenarios as ranges and answers four board questions in the console; every example on the site is synthetic.",
+      "Athena, Achilles and Minotaur each have a console of their own.",
+      "Findings, retests, repair plans, incidents and what a loss would cost, with the evidence behind each one.",
+      "Start a scan with one press.",
+      "An approver reads the whole action, and what can be taken back, before signing.",
+    ],
   },
   {
     id: "showcase.films",
@@ -730,7 +1153,13 @@ export const CLAIMS: Claim[] = [
     status: "approved",
     source: RULING_DEC,
     usedIn: ["/showcase", "/"],
-    note: "Published as supplied. Lines stronger than the register: 'nothing may block or delay a stop' (After Hours); 'it floods the system', 'rebuilds real environments' and 'turns every new attack it finds into a test' (Found First). After Hours lists provider sign-in evidence as planned.",
+    note: "Published as supplied. Lines stronger than the register: 'nothing may block or delay a stop' (After Hours); 'it floods the system', 'maps everything your agent can reach' and 'turns every new attack it finds into a test' (Found First, the version of 1 January 2027). After Hours lists provider sign-in evidence as planned.",
+    sentences: [
+      "Watch Mythos AI Security at work in two short films: Athena tests an AI assistant, Achilles holds an action for approval and SPINE keeps the signed record.",
+      "Watch Athena, Achilles and SPINE work through a night at an invented company, on the real console.",
+      "One night at Halvern Foods: Athena tests an office assistant, Achilles holds an action for approval, and SPINE keeps the signed record.",
+      "SPINE keeps the record",
+    ],
   },
   {
     id: "company.no-people-published",

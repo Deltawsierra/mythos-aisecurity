@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: "Mythos AI Security | Adversarial AI Testing & Assurance" },
   description:
-    "Mythos AI Security maps what AI systems can reach, tests agents and LLM apps under adversarial pressure and keeps signed evidence current as they change.",
+    "Mythos AI Security maps what AI systems can reach, tests agents and LLM apps under adversarial pressure, and says which signed evidence a change has made old.",
   alternates: { canonical: "/" },
 };
 

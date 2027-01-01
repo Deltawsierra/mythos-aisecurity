@@ -418,7 +418,7 @@ export const RED_TEAM_AI_AGENTS: Article = {
         },
         {
           "type": "p",
-          "text": "[Achilles](/platform/achilles) tests behavior and boundaries. Its catalog covers eight capabilities across 33 scenarios, plus six cross-channel chains with inert markers and benign counterparts, selected and tailored to the agreed workflow. The current HTTP scan observes the target's reply text and scores detectable response signals, not its explanation. It does not independently establish what happened inside customer tools or validate a customer's identity provider or end-user entitlements."
+          "text": "[Achilles](/platform/achilles) tests behavior and boundaries. Its catalog covers eight capabilities across 34 scenarios, plus six cross-channel chains with inert markers and benign counterparts, selected and tailored to the agreed workflow. The current HTTP scan observes the target's reply text and scores detectable response signals, not its explanation. It does not independently establish what happened inside customer tools or validate a customer's identity provider or end-user entitlements."
         },
         {
           "type": "p",

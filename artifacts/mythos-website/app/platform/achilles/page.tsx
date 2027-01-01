@@ -32,9 +32,9 @@ import { CTA } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Achilles: AI Agent & LLM Red Teaming",
   description:
-    "Achilles tests AI agents and LLM apps against their permissions, tool boundaries and approvals, and reports what the AI did, not what it said.",
+    "Achilles tests AI agents and LLM apps against their permissions, tool boundaries and approvals, and scores the signals in each response, not the AI’s account of itself.",
   alternates: { canonical: "/platform/achilles/" },
-  ...socialImage("platform-achilles", "Constantly Tested AI Never Fights Alone — Mythos AI Security"),
+  ...socialImage("platform-achilles-v2", "AI That Is Tested Does Not Fight Alone — Mythos AI Security"),
 };
 
 const NEXT: NextLink[] = [

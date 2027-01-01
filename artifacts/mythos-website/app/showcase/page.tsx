@@ -93,7 +93,7 @@ export default function ShowcasePage() {
 
       <section data-surface="ivory" aria-labelledby="found-first-title" className="py-24 lg:py-28">
         <Container className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
-          <SectionIntro id="found-first-title" eyebrow="Found First · 2 min 30 sec" title={<Accent text="Decide who finds *the gap first.*" />} lede={FOUND_FIRST.description} caps />
+          <SectionIntro id="found-first-title" eyebrow="Found First · 3 min 19 sec" title={<Accent text="Decide who finds *the gap first.*" />} lede={FOUND_FIRST.description} caps />
           <div>
             <Film src={FOUND_FIRST.src} poster={FOUND_FIRST.poster} label={FOUND_FIRST.name} />
             <Transcript film={FOUND_FIRST} />

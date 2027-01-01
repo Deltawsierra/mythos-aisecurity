@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     default: "Mythos AI Security | AI Deployment Assurance",
   },
   description:
-    "Mythos AI Security maps what AI systems can reach, tests what they do under pressure and keeps signed evidence current as they change.",
+    "Mythos AI Security maps what AI systems can reach, tests what they do under pressure, and says which signed evidence a change has made old.",
   robots: {
     index: true,
     follow: true,

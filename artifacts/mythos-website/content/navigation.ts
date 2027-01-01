@@ -89,7 +89,7 @@ export const PRIMARY_NAV: NavNode[] = [
     feature: {
       eyebrow: "System of record",
       title: "SPINE",
-      description: "Keeps every claim, receipt and decision current as your AI changes.",
+      description: "Shows which claims and decisions a change to your AI has made old.",
       href: "/platform/spine",
       image: SPINE_CORE_MEDIA.cutout.src,
       fit: "contain",

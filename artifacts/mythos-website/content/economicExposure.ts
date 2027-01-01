@@ -23,7 +23,7 @@ export const EE_COPY = {
   chain: {
     eyebrow: "From evidence to consequence",
     title: "A verified effect, *followed to the business.*",
-    lede: "Exposure starts from something Mythos AI Security actually observed — never from a severity score with a dollar sign attached. Findings that enable the same loss cluster into one scenario, so nothing is counted twice. A scenario, not a forecast.",
+    lede: "Exposure starts from what Mythos AI Security observed or from your own figures, and each result says which. It never starts from a severity score with a dollar sign attached. Findings that enable the same loss cluster into one scenario, so nothing is counted twice. A scenario, not a forecast.",
   },
   inputs: {
     eyebrow: "Inputs, sources and validity",
